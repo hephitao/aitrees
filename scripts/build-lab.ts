@@ -54,7 +54,7 @@ export const keepDiscovered = (lab: CuratedLab, listed: CuratedModel[], previous
 };
 
 export const buildLab = (lab: CuratedLab, sources: Sources, now: string, previous?: LabSnapshot): LabSnapshot => {
-  const epoch = new Map(sources.epoch.map((row) => [row['Model'], row]));
+  const epoch = new Map(sources.epoch.map((row) => [row['Model']?.trim(), row]));
   const eci = new Map(sources.eci.map((row) => [row['Display name'], row]));
 
   const listed = [...lab.models, ...discoverModels(lab, sources.catalog)];

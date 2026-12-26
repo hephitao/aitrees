@@ -51,7 +51,8 @@ const plant = (lab: LabSnapshot, centerX: number, floor: number, maxWidth: numbe
   const blooms = tree.blooms.map(({ model, x, y }) =>
     `<circle cx="${x}" cy="${y}" r="${((radiusFor('capability', model.capability) ?? UNKNOWN_RADIUS) * 1.15).toFixed(1)}" ${FILL[statusOn(model, today)]}/>`).join('');
   const size = lab.name.length > 8 ? 18 : 21;
-  const textWidth = write(lab.name, 0, 0, size).width;
+  const nameLines = lab.name.length > 12 ? lab.name.split(' ') : [lab.name];
+  const textWidth = Math.max(...nameLines.map((line) => write(line, 0, 0, size).width));
   const start = centerX - (textWidth + 34) / 2;
   const top = floor - pot;
   const logo = logoFor(lab.logo).replace(/ (?:width|height)="[^"]*"/g, '').replace('<svg ', `<svg x="${start}" y="${top + 38}" width="26" height="26" color="#fff" `);
@@ -59,7 +60,7 @@ const plant = (lab: LabSnapshot, centerX: number, floor: number, maxWidth: numbe
     <g fill="none" stroke="${BRANCH}" stroke-linecap="round" stroke-linejoin="round">${branches}</g>${blooms}</g>
     <rect x="${centerX - 94}" y="${top}" width="188" height="18" rx="5" fill="#9c452c"/>
     <path d="M${centerX - 84} ${top + 18}h168l-13 70h-142z" fill="#b5563a"/>
-    ${logo}${write(lab.name, start + 34, top + 58, size, { color: '#fff' }).svg}`;
+    ${logo}${nameLines.map((line, i) => write(line, start + 34, top + 58 + (i - (nameLines.length - 1) / 2) * 19, size, { color: '#fff' }).svg).join('')}`;
 };
 
 const picture = (content: string): Promise<Buffer> =>

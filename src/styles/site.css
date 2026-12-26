@@ -132,6 +132,7 @@ button:disabled { opacity: .45; cursor: default; }
 .pot-logo { display: flex; font-size: 1.5rem; }
 .pot-name { font: 650 1.05rem/1 var(--display); }
 .pot-name.long { font-size: .9rem; }
+.pot-name.wrap { width: min-content; text-align: left; }
 
 /* Garden */
 .finder { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 1.5rem; }

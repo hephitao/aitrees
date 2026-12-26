@@ -5,6 +5,7 @@ import type { LabSnapshot, Model } from '../../src/lib/types.ts';
 
 // The sync changes the data every few hours, so tests read it instead of repeating it.
 const lab = (slug: string): LabSnapshot => JSON.parse(readFileSync(new URL(`../../data/labs/${slug}.json`, import.meta.url), 'utf8'));
+const labCount = readdirSync(new URL('../../data/labs/', import.meta.url)).filter((file) => file.endsWith('.json')).length;
 const pick = (slug: string, wanted: (m: Model) => unknown): Model => lab(slug).models.find(wanted)!;
 
 const grown = async (page: import('@playwright/test').Page) =>
@@ -24,8 +25,14 @@ test('garden leads to a lab', async ({ page }) => {
 test('the garden starts with the most used labs', async ({ page }) => {
   await page.goto('/');
   const names = await page.locator('.shelf .pot-name').allTextContents();
-  expect(names).toHaveLength(15);
-  expect(names.slice(0, 4)).toEqual(['OpenAI', 'Google', 'Meta', 'Anthropic']);
+  expect(names).toHaveLength(labCount);
+  expect(names.slice(0, 4)).toEqual(['OpenAI', 'Google', 'Meta', 'ByteDance']);
+  // A long name must not push the logo past the slanted side of the pot.
+  const cut = await page.locator('.shelf .pot-body').evaluateAll((pots) => pots.filter((pot) => {
+    const side = pot.getBoundingClientRect();
+    return pot.querySelector('.pot-logo')!.getBoundingClientRect().left < side.left + side.width * .06;
+  }).map((pot) => pot.textContent!.trim()));
+  expect(cut).toEqual([]);
 });
 
 test('selecting a bloom shows the model and Escape returns', async ({ page }) => {
@@ -213,13 +220,13 @@ test('no dead GitHub link is published', async ({ page }) => {
 test('the labs menu opens any lab', async ({ page }) => {
   await page.goto('/openai/');
   await page.getByRole('button', { name: 'Labs' }).click();
-  await expect(page.getByRole('navigation', { name: 'Labs' }).getByRole('link')).toHaveCount(15);
+  await expect(page.getByRole('navigation', { name: 'Labs' }).getByRole('link')).toHaveCount(labCount);
   await page.getByRole('link', { name: 'DeepSeek' }).click();
   await expect(page).toHaveURL(/\/deepseek\/$/);
   await grown(page);
 });
 
-for (const path of ['/', '/anthropic/', '/openai/', '/google/', '/meta/', '/mistral/', '/qwen/', '/amazon/']) {
+for (const path of ['/', '/anthropic/', '/openai/', '/google/', '/meta/', '/mistral/', '/qwen/', '/amazon/', '/bytedance/', '/tencent/']) {
   test(`${path} is in English and fits the screen`, async ({ page }) => {
     await page.goto(path);
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');

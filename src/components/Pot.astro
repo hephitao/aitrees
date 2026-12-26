@@ -9,6 +9,6 @@ const { slug, logo, name } = Astro.props;
   <span class="pot-rim"></span>
   <span class="pot-body">
     <span class="pot-logo" set:html={logoFor(logo)} />
-    <span class:list={['pot-name', { long: name.length > 9 }]}>{name}</span>
+    <span class:list={['pot-name', { long: name.length > 9, wrap: name.length > 12 }]}>{name}</span>
   </span>
 </div>

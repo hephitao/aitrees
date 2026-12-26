@@ -1,0 +1,318 @@
+{
+  "slug": "bytedance",
+  "name": "ByteDance",
+  "logo": "bytedance",
+  "lifecycleUrl": "https://docs.volcengine.com/docs/ark/model-deprecation-notice?lang=zh",
+  "officialStatus": true,
+  "syncedAt": "2026-12-26T15:03:46.062Z",
+  "families": [
+    {
+      "id": "pro",
+      "name": "Pro"
+    },
+    {
+      "id": "lite",
+      "name": "Lite"
+    },
+    {
+      "id": "mini",
+      "name": "Mini"
+    },
+    {
+      "id": "turbo",
+      "name": "Turbo"
+    },
+    {
+      "id": "code",
+      "name": "Code"
+    },
+    {
+      "id": "open",
+      "name": "Open"
+    }
+  ],
+  "models": [
+    {
+      "id": "doubao-pro-32k-241215",
+      "name": "Doubao Pro",
+      "label": "1",
+      "family": "pro",
+      "released": "2024-10-28",
+      "status": "retired",
+      "shutdownDate": "2025-11-27",
+      "statusSource": "https://ark.volcengine.com/region:cn-beijing/docs/model-deprecation-announcement-2025",
+      "openWeights": false,
+      "limitedAccess": false
+    },
+    {
+      "id": "doubao-1-5-pro-32k-250115",
+      "name": "Doubao 1.5 Pro",
+      "label": "1.5",
+      "family": "pro",
+      "released": "2025-01-22",
+      "status": "retired",
+      "noticeDate": "2026-07-03",
+      "shutdownDate": "2026-09-21",
+      "replacement": "doubao-seed-2-0-lite-260428",
+      "openWeights": false,
+      "limitedAccess": false
+    },
+    {
+      "id": "doubao-seed-1-6-251015",
+      "name": "Doubao Seed 1.6",
+      "label": "1.6",
+      "family": "pro",
+      "released": "2025-06-11",
+      "status": "retired",
+      "noticeDate": "2026-07-03",
+      "shutdownDate": "2026-09-21",
+      "replacement": "doubao-seed-2-0-lite-260428",
+      "openWeights": false,
+      "limitedAccess": false,
+      "parameters": 230000000000
+    },
+    {
+      "id": "doubao-seed-1-8-251228",
+      "name": "Doubao Seed 1.8",
+      "label": "1.8",
+      "family": "pro",
+      "released": "2025-12-18",
+      "status": "retired",
+      "noticeDate": "2026-07-03",
+      "shutdownDate": "2026-09-21",
+      "replacement": "doubao-seed-2-0-lite-260428",
+      "openWeights": false,
+      "limitedAccess": false,
+      "capability": 145.14
+    },
+    {
+      "id": "doubao-seed-2-0-pro-260215",
+      "name": "Doubao Seed 2.0 Pro",
+      "label": "2.0",
+      "family": "pro",
+      "released": "2026-02-14",
+      "status": "retiring",
+      "noticeDate": "2026-09-22",
+      "shutdownDate": "2027-01-22",
+      "replacement": "doubao-seed-2-1-lite-260915",
+      "openWeights": false,
+      "limitedAccess": false,
+      "capability": 149.81,
+      "context": 262144,
+      "maxOutput": 131072,
+      "inputPrice": 0.47499,
+      "outputPrice": 2.37494,
+      "inputs": [
+        "text",
+        "image",
+        "video",
+        "pdf"
+      ]
+    },
+    {
+      "id": "doubao-seed-2-1-pro-260915",
+      "name": "Doubao Seed 2.1 Pro",
+      "label": "2.1",
+      "family": "pro",
+      "released": "2026-06-23",
+      "status": "active",
+      "openWeights": false,
+      "limitedAccess": false,
+      "context": 1048576,
+      "maxOutput": 262144,
+      "inputPrice": 0.8983,
+      "outputPrice": 4.49149,
+      "inputs": [
+        "text",
+        "image",
+        "video",
+        "pdf"
+      ]
+    },
+    {
+      "id": "doubao-lite-32k-240828",
+      "name": "Doubao Lite",
+      "label": "1",
+      "family": "lite",
+      "released": "2024-05-15",
+      "status": "retired",
+      "shutdownDate": "2025-11-27",
+      "statusSource": "https://ark.volcengine.com/region:cn-beijing/docs/model-deprecation-announcement-2025",
+      "openWeights": false,
+      "limitedAccess": false
+    },
+    {
+      "id": "doubao-seed-2-0-lite-260428",
+      "name": "Doubao Seed 2.0 Lite",
+      "label": "2.0",
+      "family": "lite",
+      "released": "2026-02-14",
+      "status": "active",
+      "openWeights": false,
+      "limitedAccess": false,
+      "capability": 149.23,
+      "context": 262144,
+      "maxOutput": 131072,
+      "inputPrice": 0.08906,
+      "outputPrice": 0.53436,
+      "inputs": [
+        "text",
+        "image",
+        "audio",
+        "video",
+        "pdf"
+      ]
+    },
+    {
+      "id": "doubao-seed-2-1-lite-260915",
+      "name": "Doubao Seed 2.1 Lite",
+      "label": "2.1",
+      "family": "lite",
+      "released": "2026-09-15",
+      "status": "active",
+      "openWeights": false,
+      "limitedAccess": false,
+      "context": 1048576,
+      "maxOutput": 262144,
+      "inputPrice": 0.11977,
+      "outputPrice": 0.40423,
+      "inputs": [
+        "text",
+        "image",
+        "audio",
+        "video",
+        "pdf"
+      ]
+    },
+    {
+      "id": "doubao-seed-1-6-flash-250828",
+      "name": "Doubao Seed 1.6 Flash",
+      "label": "1.6",
+      "family": "mini",
+      "released": "2025-06-15",
+      "status": "retired",
+      "noticeDate": "2026-07-03",
+      "shutdownDate": "2026-09-21",
+      "replacement": "doubao-seed-2-0-mini-260428",
+      "openWeights": false,
+      "limitedAccess": false
+    },
+    {
+      "id": "doubao-seed-2-0-mini-260428",
+      "name": "Doubao Seed 2.0 Mini",
+      "label": "2.0",
+      "family": "mini",
+      "released": "2026-02-14",
+      "status": "active",
+      "openWeights": false,
+      "limitedAccess": false,
+      "context": 262144,
+      "maxOutput": 131072,
+      "inputPrice": 0.02969,
+      "outputPrice": 0.29687,
+      "inputs": [
+        "text",
+        "image",
+        "audio",
+        "video",
+        "pdf"
+      ]
+    },
+    {
+      "id": "doubao-seed-2-1-turbo-260628",
+      "name": "Doubao Seed 2.1 Turbo",
+      "label": "2.1",
+      "family": "turbo",
+      "released": "2026-06-23",
+      "status": "active",
+      "openWeights": false,
+      "limitedAccess": false,
+      "context": 262144,
+      "maxOutput": 262144,
+      "inputPrice": 0.4453,
+      "outputPrice": 2.22651,
+      "inputs": [
+        "text",
+        "image",
+        "video",
+        "pdf"
+      ]
+    },
+    {
+      "id": "doubao-seed-2-2-turbo-261215",
+      "name": "Doubao Seed 2.2 Turbo",
+      "label": "2.2",
+      "family": "turbo",
+      "released": "2026-12-16",
+      "status": "active",
+      "openWeights": false,
+      "limitedAccess": false,
+      "context": 1048576,
+      "maxOutput": 262144,
+      "inputPrice": 0.44765,
+      "outputPrice": 2.23823,
+      "inputs": [
+        "text",
+        "image",
+        "audio",
+        "video",
+        "pdf"
+      ]
+    },
+    {
+      "id": "doubao-seed-2-0-code-preview-260215",
+      "name": "Doubao Seed 2.0 Code",
+      "label": "2.0",
+      "family": "code",
+      "released": "2026-02-14",
+      "status": "retired",
+      "noticeDate": "2026-09-22",
+      "shutdownDate": "2026-11-24",
+      "replacement": "doubao-seed-evolving",
+      "openWeights": false,
+      "limitedAccess": false
+    },
+    {
+      "id": "doubao-seed-evolving",
+      "name": "Doubao Seed Evolving",
+      "label": "Evo",
+      "family": "code",
+      "released": "2026-06-23",
+      "status": "active",
+      "openWeights": false,
+      "limitedAccess": false,
+      "context": 1048576,
+      "maxOutput": 262144,
+      "inputPrice": 0.44765,
+      "outputPrice": 2.23823,
+      "inputs": [
+        "text",
+        "image",
+        "audio",
+        "video",
+        "pdf"
+      ]
+    },
+    {
+      "id": "Seed-Coder-8B",
+      "name": "Seed-Coder 8B",
+      "label": "8B",
+      "family": "open",
+      "released": "2025-06-04",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 8200000000
+    },
+    {
+      "id": "Seed-OSS-36B",
+      "name": "Seed-OSS 36B",
+      "label": "36B",
+      "family": "open",
+      "released": "2025-08-21",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "slug": "xiaomi",
+  "name": "Xiaomi",
+  "logo": "xiaomimimo",
+  "lifecycleUrl": "https://mimo.mi.com/docs/en-US/updates/deprecate",
+  "officialStatus": true,
+  "syncedAt": "2026-12-26T15:03:46.062Z",
+  "families": [
+    {
+      "id": "pro",
+      "name": "Pro"
+    },
+    {
+      "id": "flash",
+      "name": "Flash"
+    },
+    {
+      "id": "omni",
+      "name": "Omni"
+    },
+    {
+      "id": "small",
+      "name": "Open small"
+    }
+  ],
+  "models": [
+    {
+      "id": "MiMo-7B",
+      "name": "MiMo-7B",
+      "label": "7B",
+      "family": "small",
+      "released": "2025-04-29",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 7000000000
+    },
+    {
+      "id": "MiMo-VL-7B",
+      "name": "MiMo-VL-7B",
+      "label": "VL",
+      "family": "small",
+      "released": "2025-05-30",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 7000000000
+    },
+    {
+      "id": "mimo-v2-flash",
+      "name": "MiMo-V2-Flash",
+      "label": "2",
+      "family": "flash",
+      "released": "2025-12-16",
+      "status": "retired",
+      "shutdownDate": "2026-06-30",
+      "replacement": "mimo-v2.5",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 309000000000
+    },
+    {
+      "id": "mimo-v2.5",
+      "name": "MiMo-V2.5",
+      "label": "2.5",
+      "family": "flash",
+      "released": "2026-04-22",
+      "status": "retired",
+      "shutdownDate": "2026-10-21",
+      "replacement": "mimo-v2.6-flash",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 310000000000
+    },
+    {
+      "id": "mimo-v2.6-flash",
+      "name": "MiMo-V2.6-Flash",
+      "label": "2.6",
+      "family": "flash",
+      "released": "2026-09-22",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 310000000000,
+      "context": 1048576,
+      "maxOutput": 131072,
+      "inputPrice": 0.14,
+      "outputPrice": 0.28,
+      "inputs": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ]
+    },
+    {
+      "id": "mimo-v2-pro",
+      "name": "MiMo-V2-Pro",
+      "label": "2",
+      "family": "pro",
+      "released": "2026-03-18",
+      "status": "retired",
+      "shutdownDate": "2026-06-30",
+      "replacement": "mimo-v2.5-pro",
+      "openWeights": false,
+      "limitedAccess": false,
+      "parameters": 1020000000000
+    },
+    {
+      "id": "mimo-v2.5-pro",
+      "name": "MiMo-V2.5-Pro",
+      "label": "2.5",
+      "family": "pro",
+      "released": "2026-04-23",
+      "status": "retired",
+      "shutdownDate": "2026-10-21",
+      "replacement": "mimo-v2.6-pro",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 1020000000000
+    },
+    {
+      "id": "mimo-v2.6-pro",
+      "name": "MiMo-V2.6-Pro",
+      "label": "2.6",
+      "family": "pro",
+      "released": "2026-09-22",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 1020000000000,
+      "context": 1048576,
+      "maxOutput": 131072,
+      "inputPrice": 0.435,
+      "outputPrice": 0.87,
+      "inputs": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ]
+    },
+    {
+      "id": "mimo-v2-omni",
+      "name": "MiMo-V2-Omni",
+      "label": "2",
+      "family": "omni",
+      "released": "2026-03-18",
+      "status": "retired",
+      "shutdownDate": "2026-06-30",
+      "replacement": "mimo-v2.5",
+      "openWeights": false,
+      "limitedAccess": false
+    }
+  ]
+}

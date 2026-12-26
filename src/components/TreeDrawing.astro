@@ -14,6 +14,11 @@ const { lab, mini = false } = Astro.props;
 const tree = layoutTree(lab, today);
 const families = new Map(lab.families.map((family) => [family.id, family.name]));
 const clip = `grown-${lab.slug}`;
+/** Labels that need smaller type. A dot takes little room, so "3.5" fits where "36B" does not. */
+const longLabel = (label: string): number | undefined => {
+  const room = label.length + (label.length > 2 && !label.includes('.') ? 1 : 0);
+  return room > 4 ? 5 : room > 3 ? 4 : undefined;
+};
 ---
 
 <svg
@@ -87,7 +92,7 @@ const clip = `grown-${lab.slug}`;
             <circle class="back" r="1" />
             <circle class="disc" r="1" />
           </g>
-          {!mini && <text class="version" data-long={model.label.length > 4 ? 5 : model.label.length > 3 ? 4 : undefined} text-anchor="middle" dy=".35em">{model.label}</text>}
+          {!mini && <text class="version" data-long={longLabel(model.label)} text-anchor="middle" dy=".35em">{model.label}</text>}
         </g>
       );
     })}

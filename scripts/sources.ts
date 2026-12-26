@@ -1,7 +1,8 @@
 import type { Lifecycle } from '../src/lib/types.ts';
 import {
-  parseAnthropic, parseBedrock, parseCohere, parseDeepSeek, parseGoogle, parseMiniMax,
-  parseMistral, parseMoonshot, parseOpenAI, parseQwen, parseXai, parseZai,
+  parseAnthropic, parseBedrock, parseByteDance, parseCohere, parseDeepSeek, parseGoogle, parseMiniMax,
+  parseMistral, parseMoonshot, parseOpenAI, parseQwen, parseStepFun, parseTencent, parseTinker,
+  parseXai, parseXiaomi, parseZai,
 } from './parsers.ts';
 
 type Get = (url: string) => Promise<string>;
@@ -37,4 +38,9 @@ export const SOURCES: Record<string, Source> = {
   cohere: { read: page('https://docs.cohere.com/docs/deprecations.md'), parse: parseCohere, atLeast: 8 },
   deepseek: { read: page('https://api-docs.deepseek.com/updates.md'), parse: parseDeepSeek, atLeast: 3 },
   amazon: { read: page('https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.md'), parse: parseBedrock, atLeast: 4 },
+  tencent: { read: page('https://docs.cloudbase.net/en/ai/deprecated-models.md'), parse: parseTencent, atLeast: 25 },
+  bytedance: { read: page('https://docs.volcengine.com/docs/zh/ark/model-deprecation-notice.md'), parse: parseByteDance, atLeast: 25 },
+  xiaomi: { read: page('https://mimo.mi.com/docs/en-US/updates/deprecate.md'), parse: parseXiaomi, atLeast: 5 },
+  stepfun: { read: page('https://platform.stepfun.ai/docs/en/guides/model-migration.md'), parse: parseStepFun, atLeast: 9 },
+  thinkingmachines: { read: page('https://tinker-docs.thinkingmachines.ai/tinker/model-deprecations/index.md'), parse: parseTinker, atLeast: 20 },
 };

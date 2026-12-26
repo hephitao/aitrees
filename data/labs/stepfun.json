@@ -1,0 +1,144 @@
+{
+  "slug": "stepfun",
+  "name": "StepFun",
+  "logo": "stepfun",
+  "lifecycleUrl": "https://platform.stepfun.ai/docs/en/guides/model-migration",
+  "officialStatus": true,
+  "syncedAt": "2026-12-26T15:03:46.062Z",
+  "families": [
+    {
+      "id": "step",
+      "name": "Step"
+    },
+    {
+      "id": "vision",
+      "name": "Vision"
+    },
+    {
+      "id": "flash",
+      "name": "Flash"
+    }
+  ],
+  "models": [
+    {
+      "id": "step-2-16k",
+      "name": "Step-2",
+      "label": "2",
+      "family": "step",
+      "released": "2024-03-01",
+      "status": "retired",
+      "shutdownDate": "2026-07-08",
+      "replacement": "step-1o-turbo-vision",
+      "openWeights": false,
+      "limitedAccess": false
+    },
+    {
+      "id": "step-3",
+      "name": "Step-3",
+      "label": "3",
+      "family": "step",
+      "released": "2025-07-31",
+      "status": "retired",
+      "shutdownDate": "2026-07-08",
+      "replacement": "step-3.7-flash",
+      "openWeights": true,
+      "limitedAccess": false
+    },
+    {
+      "id": "step-5-preview",
+      "name": "Step 5 Preview",
+      "label": "5p",
+      "family": "step",
+      "released": "2026-09-18",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 600000000000,
+      "context": 1024000,
+      "maxOutput": 65536,
+      "inputPrice": 1,
+      "outputPrice": 2.7,
+      "inputs": [
+        "text",
+        "image",
+        "video"
+      ]
+    },
+    {
+      "id": "step-5",
+      "name": "Step 5",
+      "label": "5",
+      "family": "step",
+      "released": "2026-12-01",
+      "status": "active",
+      "openWeights": false,
+      "limitedAccess": false,
+      "context": 1000000,
+      "maxOutput": 65536,
+      "inputPrice": 1,
+      "outputPrice": 2.7,
+      "inputs": [
+        "text",
+        "image",
+        "video"
+      ]
+    },
+    {
+      "id": "step-1o-turbo-vision",
+      "name": "Step-1o Turbo Vision",
+      "label": "1o",
+      "family": "vision",
+      "released": "2025-01-21",
+      "status": "active",
+      "openWeights": false,
+      "limitedAccess": false,
+      "context": 32768,
+      "maxOutput": 32768,
+      "inputPrice": 0.36,
+      "outputPrice": 1.15,
+      "inputs": [
+        "text",
+        "image",
+        "video"
+      ]
+    },
+    {
+      "id": "step-3.5-flash",
+      "name": "Step 3.5 Flash",
+      "label": "3.5",
+      "family": "flash",
+      "released": "2026-02-02",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 196810000000,
+      "context": 256000,
+      "maxOutput": 256000,
+      "inputPrice": 0.1,
+      "outputPrice": 0.3,
+      "inputs": [
+        "text"
+      ]
+    },
+    {
+      "id": "step-3.7-flash",
+      "name": "Step 3.7 Flash",
+      "label": "3.7",
+      "family": "flash",
+      "released": "2026-05-29",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 198000000000,
+      "context": 256000,
+      "maxOutput": 256000,
+      "inputPrice": 0.2,
+      "outputPrice": 1.15,
+      "inputs": [
+        "text",
+        "image",
+        "video"
+      ]
+    }
+  ]
+}

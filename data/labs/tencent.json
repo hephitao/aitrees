@@ -1,0 +1,218 @@
+{
+  "slug": "tencent",
+  "name": "Tencent",
+  "logo": "tencent",
+  "lifecycleUrl": "https://docs.cloudbase.net/en/ai/deprecated-models",
+  "officialStatus": true,
+  "syncedAt": "2026-12-26T15:03:46.062Z",
+  "families": [
+    {
+      "id": "hy",
+      "name": "Hy"
+    },
+    {
+      "id": "turbo",
+      "name": "Turbo"
+    },
+    {
+      "id": "t1",
+      "name": "T1"
+    },
+    {
+      "id": "open",
+      "name": "Open"
+    },
+    {
+      "id": "flash",
+      "name": "Flash"
+    }
+  ],
+  "models": [
+    {
+      "id": "hunyuan",
+      "name": "Hunyuan",
+      "label": "1",
+      "family": "hy",
+      "released": "2023-09-07",
+      "status": "unconfirmed",
+      "openWeights": false,
+      "limitedAccess": false,
+      "parameters": 100000000000
+    },
+    {
+      "id": "hunyuan-2.0-instruct",
+      "name": "Tencent HY 2.0",
+      "label": "2.0",
+      "family": "hy",
+      "released": "2025-12-05",
+      "status": "retired",
+      "shutdownDate": "2026-06-22",
+      "statusSource": "https://cloud.tencent.com/announce/detail/2301",
+      "openWeights": false,
+      "limitedAccess": false
+    },
+    {
+      "id": "hy3-preview",
+      "name": "Hy3 preview",
+      "label": "3p",
+      "family": "hy",
+      "released": "2026-04-23",
+      "status": "retired",
+      "shutdownDate": "2026-08-31",
+      "replacement": "hy3",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 295000000000
+    },
+    {
+      "id": "hy3",
+      "name": "Hy3",
+      "label": "3",
+      "family": "hy",
+      "released": "2026-07-06",
+      "status": "retiring",
+      "shutdownDate": "2026-12-30",
+      "replacement": "hy4-flash",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 295000000000,
+      "context": 256000,
+      "maxOutput": 128000,
+      "inputPrice": 0.132,
+      "outputPrice": 0.528,
+      "inputs": [
+        "text"
+      ]
+    },
+    {
+      "id": "hy4-preview",
+      "name": "Hy4 preview",
+      "label": "4p",
+      "family": "hy",
+      "released": "2026-08-28",
+      "status": "retired",
+      "shutdownDate": "2026-12-07",
+      "replacement": "hy4",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 770000000000
+    },
+    {
+      "id": "hy4",
+      "name": "Hy4",
+      "label": "4",
+      "family": "hy",
+      "released": "2026-11-04",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "capability": 160.29,
+      "parameters": 771230000000,
+      "context": 1048576,
+      "maxOutput": 65536,
+      "inputPrice": 0.834,
+      "outputPrice": 2.501,
+      "inputs": [
+        "text",
+        "image",
+        "video"
+      ]
+    },
+    {
+      "id": "hunyuan-turbo",
+      "name": "Hunyuan Turbo",
+      "label": "1",
+      "family": "turbo",
+      "released": "2024-09-05",
+      "status": "unconfirmed",
+      "openWeights": false,
+      "limitedAccess": false
+    },
+    {
+      "id": "hunyuan-turbos",
+      "name": "Hunyuan TurboS",
+      "label": "S",
+      "family": "turbo",
+      "released": "2025-03-11",
+      "status": "retired",
+      "shutdownDate": "2026-06-22",
+      "statusSource": "https://cloud.tencent.com/announce/detail/2301",
+      "openWeights": false,
+      "limitedAccess": false,
+      "parameters": 560000000000
+    },
+    {
+      "id": "hunyuan-t1",
+      "name": "Hunyuan T1",
+      "label": "T1",
+      "family": "t1",
+      "released": "2025-03-21",
+      "status": "retired",
+      "shutdownDate": "2026-06-22",
+      "statusSource": "https://cloud.tencent.com/announce/detail/2301",
+      "openWeights": false,
+      "limitedAccess": false
+    },
+    {
+      "id": "hunyuan-t1-vision-20250916",
+      "name": "Hunyuan T1 Vision",
+      "label": "Vis",
+      "family": "t1",
+      "released": "2025-05-12",
+      "status": "retiring",
+      "shutdownDate": "2026-12-30",
+      "openWeights": false,
+      "limitedAccess": false
+    },
+    {
+      "id": "Hunyuan-Large",
+      "name": "Hunyuan Large",
+      "label": "389B",
+      "family": "open",
+      "released": "2024-11-06",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 389000000000
+    },
+    {
+      "id": "Hunyuan-A13B",
+      "name": "Hunyuan A13B",
+      "label": "A13B",
+      "family": "open",
+      "released": "2025-06-27",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false
+    },
+    {
+      "id": "tencent/Hy4-flash",
+      "name": "Hy4 Flash",
+      "label": "4",
+      "family": "flash",
+      "released": "2026-11-16",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false
+    },
+    {
+      "id": "hy4-flash",
+      "name": "Hy4.1 Flash",
+      "label": "4.1",
+      "family": "flash",
+      "released": "2026-12-24",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "context": 1048576,
+      "maxOutput": 65536,
+      "inputPrice": 0.07,
+      "outputPrice": 0.281,
+      "inputs": [
+        "text",
+        "image",
+        "video"
+      ]
+    }
+  ]
+}

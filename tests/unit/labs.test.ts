@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
-  parseBedrock, parseCohere, parseDeepSeek, parseGoogle, parseMiniMax, parseMistral, parseMoonshot, parseQwen, parseXai, parseZai,
+  parseBedrock, parseByteDance, parseCohere, parseDeepSeek, parseGoogle, parseMiniMax, parseMistral, parseMoonshot, parseQwen, parseStepFun,
+  parseTencent, parseTinker, parseXai, parseXiaomi, parseZai,
 } from '../../scripts/parsers.ts';
 
 // Excerpts copied from the official pages in December 2026.
@@ -145,4 +146,77 @@ describe('a page that changed shape', () => {
     '%o reads nothing rather than something wrong',
     (parse) => expect(parse('<html><body><h1>We moved</h1><p>Soon.</p></body></html>', TODAY).size).toBe(0),
   );
+});
+
+it('Tencent: several ids in a row, and skips struck-through targets', () => {
+  const models = parseTencent(`
+| Deprecation Date | Deprecated Model | Auto-Switch Model at Expiry |
+| ---------------- | ---------------- | --------------------------- |
+| 2026-12-30 | \`hy3\` | \`hy4-flash\` |
+| 2026-12-30 | \`hunyuan-t1-vision-20250916\`<br/>\`hy-role\` | No automatic switch |
+| 2026-05-31 | \`hunyuan-turbos-latest\`<br/>\`hunyuan-t1-latest\` | ~~\`hy3-preview\`~~<br/>\`hy3\` |`, TODAY);
+  expect(models.get('hy3')).toEqual({ status: 'retiring', shutdownDate: '2026-12-30', replacement: 'hy4-flash' });
+  expect(models.get('hunyuan-t1-vision-20250916')).toEqual({ status: 'retiring', shutdownDate: '2026-12-30', replacement: undefined });
+  expect(models.get('hunyuan-t1-latest')).toEqual({ status: 'retired', shutdownDate: '2026-05-31', replacement: 'hy3' });
+});
+
+it('ByteDance: one date per batch, with exceptions beside the id', () => {
+  const models = parseByteDance(String.raw`
+## 第十批模型下线说明
+|节点 |时间 |动作&影响 |
+|---|---|---|
+|**启动&通知** |2026\-9\-22 10:00:00（UTC+8） |方舟逐步下调模型配额。 |
+|**EOS**<br><br>模型服务下线 |**2026\-11\-24 14:00**（UTC+8）<br><br>> **doubao\-seed\-2\-0\-pro\-260215** 模型的 EOS 时间：**2027\-01\-22 14:00**（UTC+8） |模型正式下线 |
+|**模型 ID** |建议迁移模型 |**到期未迁移，系统替换模型** |
+|---|---|---|
+|doubao\-seed\-2\-0\-pro\-260215 ${'`EOS 时间：2027-01-22 14:00（UTC+8）`'} |doubao\-seed\-2\-1\-lite\-260915 |具体替换模型在服务下线前确定并更新 |
+|doubao\-embedding\-vision\-250615 |doubao\-embedding\-vision\-251215 |不强制切换 |
+|doubao\-seed\-2\-0\-code\-preview\-260215 |doubao\-seed\-evolving |doubao\-seed\-evolving |
+|glm\-5\-1\-260428 |doubao\-seed\-evolving |doubao\-seed\-evolving |
+## 第九批模型下线说明
+|**启动&通知** |2026\-7\-3 10:00:00（UTC+8） |方舟逐步下调模型配额。 |
+|**EOS**<br><br>模型服务下线 |**2026\-09\-21 14:00**（UTC+8） |模型正式下线 |
+|doubao\-seed\-1\-8\-251228 |doubao\-seed\-2\-0\-lite\-260428 [LTS](https://example.com) |关停 |`, TODAY);
+  expect(models.get('doubao-seed-2-0-pro-260215')).toEqual({ status: 'retiring', noticeDate: '2026-09-22', shutdownDate: '2027-01-22', replacement: 'doubao-seed-2-1-lite-260915' });
+  expect(models.get('doubao-seed-2-0-code-preview-260215')?.shutdownDate).toBe('2026-11-24');
+  expect(models.get('doubao-seed-1-8-251228')).toEqual({ status: 'retired', noticeDate: '2026-07-03', shutdownDate: '2026-09-21', replacement: 'doubao-seed-2-0-lite-260428' });
+  expect([...models.keys()]).toHaveLength(3);
+});
+
+it('Xiaomi: both ways it writes dates', () => {
+  const table = (...rows: string[]) => `<table><thead><tr><th><span>Deprecated Model</span></th><th>Deprecated Time</th><th>System replacement time</th><th>System Replacement Model</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
+  const models = parseXiaomi(
+    table(row('mimo-v2.5-pro', '10:00, October 21,2026 (UTC+8)', '10:00, October 14,2026 (UTC+8)', 'mimo-v2.6-pro'))
+    + table(row('mimo-v2-omni', '2026.6.30 00:00 (UTC+8)', '2026.6.1 00:00 (UTC+8)', 'mimo-v2.5')), TODAY);
+  expect(models.get('mimo-v2.5-pro')).toEqual({ status: 'retired', shutdownDate: '2026-10-21', replacement: 'mimo-v2.6-pro' });
+  expect(models.get('mimo-v2-omni')).toEqual({ status: 'retired', shutdownDate: '2026-06-30', replacement: 'mimo-v2.5' });
+});
+
+it('StepFun: takes the date from the text above each table', () => {
+  const models = parseStepFun(`
+The preview IDs below retire on December 31, 2026 (UTC+8). Both IDs are currently valid.
+
+| Retiring ID | Replacement ID | Field to update |
+| - | - | - |
+| \`stepaudio-3-chat-preview\` | \`stepaudio-3-chat\` | \`model\` |
+
+The following models were retired on **July 8, 2026** and no longer serve requests.
+
+> If you still call any retired model after October 10, 2026, replace it.
+
+| Model being retired | Recommended replacement |
+| - | - |
+| \`step-3\` | [\`step-3.7-flash\`](https://example.com) |`, TODAY);
+  expect(models.get('stepaudio-3-chat-preview')).toEqual({ status: 'retiring', shutdownDate: '2026-12-31', replacement: 'stepaudio-3-chat' });
+  expect(models.get('step-3')).toEqual({ status: 'retired', shutdownDate: '2026-07-08', replacement: 'step-3.7-flash' });
+});
+
+it('Thinking Machines: models with and without a replacement', () => {
+  const models = parseTinker(`
+| Retirement date   | Deprecated model             | Recommended replacement |
+| ----------------- | ---------------------------- | ----------------------- |
+| December 14, 2026 | \`Inkling\` (first generation) | None. Email us.         |
+| October 23, 2026  | \`Qwen3.6-27B\`                | \`Qwen3.8-27B\`           |`, TODAY);
+  expect(models.get('Inkling')).toEqual({ status: 'retired', shutdownDate: '2026-12-14', replacement: undefined });
+  expect(models.get('Qwen3.6-27B')?.replacement).toBe('Qwen3.8-27B');
 });

@@ -290,6 +290,90 @@ export const parseBedrock = (markdown: string, today: string): Map<string, Lifec
   return result;
 };
 
+/** Tencent Cloud lists everything it takes offline, ours and others', in one table. */
+export const parseTencent = (markdown: string, today: string): Map<string, Lifecycle> => {
+  const result = new Map<string, Lifecycle>();
+  for (const line of markdown.split('\n')) {
+    const row = cells(line);
+    const shutdownDate = /^\d{4}-\d{2}-\d{2}$/.test(row[0] ?? '') ? row[0] : undefined;
+    if (!shutdownDate) continue;
+    // Struck-through targets are ones the page has since replaced.
+    const replacement = codeIds((row[2] ?? '').replace(/~~.*?~~/g, ''))[0];
+    for (const id of codeIds(row[1] ?? '')) if (!result.has(id)) result.set(id, { status: statusFor(shutdownDate, today), shutdownDate, replacement });
+  }
+  return result;
+};
+
+/** Finds the first "2026-9-22" and pads it. */
+const looseDate = (text: string): string | undefined => {
+  const [, year, month, day] = text.match(/\b(\d{4})[-.](\d{1,2})[-.](\d{1,2})\b/) ?? [];
+  return year && `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
+};
+
+/** ByteDance retires in batches: one timetable for all, and exceptions written beside the id. */
+export const parseByteDance = (markdown: string, today: string): Map<string, Lifecycle> => {
+  const result = new Map<string, Lifecycle>();
+  for (const batch of markdown.replaceAll('\\', '').split(/^(?=## )/m)) {
+    const rows = batch.split('\n').filter((line) => line.startsWith('|')).map(cells);
+    const step = (pattern: RegExp) => looseDate(rows.find((row) => pattern.test(row[0]))?.[1] ?? '');
+    const lastDay = step(/EOS/);
+    if (!lastDay) continue;
+    const noticeDate = step(/通知/);
+    for (const [name, target = '', automatic = ''] of rows) {
+      const id = name.match(/^doubao-[\w.-]+/)?.[0];
+      // "不强制切换": closed to new customers, but it keeps running.
+      if (!id || result.has(id) || /不强制切换/.test(target + automatic)) continue;
+      const shutdownDate = looseDate(name.match(/EOS 时间：([^`]+)/)?.[1] ?? '') ?? lastDay;
+      result.set(id, { status: statusFor(shutdownDate, today), noticeDate, shutdownDate, replacement: target.match(/^[a-z][\w.-]+/)?.[0] });
+    }
+  }
+  return result;
+};
+
+export const parseXiaomi = (page: string, today: string): Map<string, Lifecycle> => {
+  const result = new Map<string, Lifecycle>();
+  for (const [header, ...rows] of htmlTables(page)) {
+    if (!/^deprecated model$/i.test(header?.[0] ?? '') || !/^deprecated time$/i.test(header[1] ?? '')) continue;
+    for (const [id, when = '', , replacement] of rows) {
+      // "October 21,2026" on some rows, "2026.6.30" on others.
+      const shutdownDate = looseDate(when) ?? parseDate(when.replace(/,(?=\d)/, ', '));
+      if (id && shutdownDate && !result.has(id)) result.set(id, { status: statusFor(shutdownDate, today), shutdownDate, replacement: replacement || undefined });
+    }
+  }
+  return result;
+};
+
+/** StepFun gives the date in the text and the ids in the next table. */
+export const parseStepFun = (markdown: string, today: string): Map<string, Lifecycle> => {
+  const result = new Map<string, Lifecycle>();
+  let shutdownDate: string | undefined;
+  let listing = false;
+  for (const line of markdown.split('\n')) {
+    if (!line.startsWith('|')) {
+      listing = false;
+      if (/retire/i.test(line) && !line.startsWith('>')) shutdownDate = parseDate(line) ?? shutdownDate;
+      continue;
+    }
+    const row = cells(line);
+    if (/^(retiring id|model (id )?being retired)$/i.test(row[0])) { listing = true; continue; }
+    const [id] = codeIds(row[0]);
+    if (listing && id && shutdownDate) result.set(id, { status: statusFor(shutdownDate, today), shutdownDate, replacement: codeIds(row[1] ?? '')[0] });
+  }
+  return result;
+};
+
+/** Tinker, the API of Thinking Machines, also lists other labs' models. */
+export const parseTinker = (markdown: string, today: string): Map<string, Lifecycle> => {
+  const result = new Map<string, Lifecycle>();
+  for (const line of markdown.split('\n')) {
+    const row = cells(line);
+    const shutdownDate = parseDate(row[0] ?? '');
+    const [id] = codeIds(row[1] ?? '');
+    if (id && shutdownDate) result.set(id, { status: statusFor(shutdownDate, today), shutdownDate, replacement: codeIds(row[2] ?? '')[0] });
+  }
+  return result;
+};
+
 /** RFC 4180 reader: Epoch's notes contain quoted commas and line breaks. */
 export const parseCsv = (text: string): Record<string, string>[] => {
   const rows: string[][] = [];

@@ -1,0 +1,97 @@
+{
+  "slug": "thinkingmachines",
+  "name": "Thinking Machines",
+  "logo": "thinkingmachines",
+  "lifecycleUrl": "https://tinker-docs.thinkingmachines.ai/tinker/model-deprecations/",
+  "officialStatus": true,
+  "syncedAt": "2026-12-26T15:03:46.062Z",
+  "families": [
+    {
+      "id": "inkling",
+      "name": "Inkling"
+    },
+    {
+      "id": "Small",
+      "name": "Small"
+    },
+    {
+      "id": "Mini",
+      "name": "Mini"
+    }
+  ],
+  "models": [
+    {
+      "id": "Inkling",
+      "name": "Inkling",
+      "label": "1",
+      "family": "inkling",
+      "released": "2026-07-15",
+      "status": "retired",
+      "shutdownDate": "2026-12-14",
+      "openWeights": true,
+      "limitedAccess": false,
+      "capability": 147.92,
+      "parameters": 975000000000
+    },
+    {
+      "id": "Inkling-Small",
+      "name": "Inkling-Small",
+      "label": "1",
+      "family": "Small",
+      "released": "2026-07-30",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "capability": 150.49,
+      "parameters": 276000000000,
+      "context": 65536,
+      "maxOutput": 65536,
+      "inputPrice": 0.58,
+      "outputPrice": 1.44,
+      "inputs": [
+        "text",
+        "image"
+      ]
+    },
+    {
+      "id": "Inkling-2-Small",
+      "name": "Inkling 2 Small",
+      "label": "2",
+      "family": "Small",
+      "released": "2026-11-05",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "capability": 158.46,
+      "parameters": 594000000000,
+      "context": 1048576,
+      "maxOutput": 262144,
+      "inputPrice": 0.3,
+      "outputPrice": 1,
+      "inputs": [
+        "text",
+        "image"
+      ]
+    },
+    {
+      "id": "Inkling-2-Mini",
+      "name": "Inkling 2 Mini",
+      "label": "2",
+      "family": "Mini",
+      "released": "2026-11-20",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "capability": 150.96,
+      "parameters": 26400000000,
+      "context": 1048576,
+      "maxOutput": 65536,
+      "inputPrice": 0.15,
+      "outputPrice": 0.5,
+      "inputs": [
+        "text",
+        "image"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "slug": "microsoft",
+  "name": "Microsoft",
+  "logo": "microsoft",
+  "lifecycleUrl": "https://models.dev",
+  "officialStatus": false,
+  "syncedAt": "2026-12-26T12:47:15.995Z",
+  "families": [
+    {
+      "id": "phi",
+      "name": "Phi"
+    },
+    {
+      "id": "orca",
+      "name": "Orca"
+    },
+    {
+      "id": "mini",
+      "name": "Phi mini"
+    },
+    {
+      "id": "reasoning",
+      "name": "Reasoning"
+    },
+    {
+      "id": "mai",
+      "name": "MAI"
+    }
+  ],
+  "models": [
+    {
+      "id": "phi-1",
+      "name": "Phi-1",
+      "label": "1",
+      "family": "phi",
+      "released": "2023-06-20",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 1300000000
+    },
+    {
+      "id": "phi-1.5",
+      "name": "Phi-1.5",
+      "label": "1.5",
+      "family": "phi",
+      "released": "2023-09-11",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "capability": 66.37,
+      "parameters": 1300000000
+    },
+    {
+      "id": "phi-2",
+      "name": "Phi-2",
+      "label": "2",
+      "family": "phi",
+      "released": "2023-12-12",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "capability": 95.63,
+      "parameters": 2700000000
+    },
+    {
+      "id": "phi-4",
+      "name": "Phi-4",
+      "label": "4",
+      "family": "phi",
+      "released": "2024-12-12",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "capability": 129.7,
+      "parameters": 14000000000
+    },
+    {
+      "id": "orca-2-13b",
+      "name": "Orca 2 13B",
+      "label": "2",
+      "family": "orca",
+      "released": "2023-11-21",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 13000000000
+    },
+    {
+      "id": "phi-3.5-mini",
+      "name": "Phi-3.5 mini",
+      "label": "3.5",
+      "family": "mini",
+      "released": "2024-08-20",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 3800000000
+    },
+    {
+      "id": "phi-4-mini",
+      "name": "Phi-4 mini",
+      "label": "4",
+      "family": "mini",
+      "released": "2025-03-03",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 3800000000
+    },
+    {
+      "id": "phi-4-reasoning-plus",
+      "name": "Phi-4 Reasoning Plus",
+      "label": "4+",
+      "family": "reasoning",
+      "released": "2025-04-30",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 14000000000
+    },
+    {
+      "id": "mai-ds-r1",
+      "name": "MAI-DS-R1",
+      "label": "R1",
+      "family": "mai",
+      "released": "2025-04-16",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 671000000000
+    },
+    {
+      "id": "mai-thinking-1",
+      "name": "MAI-Thinking-1",
+      "label": "1",
+      "family": "mai",
+      "released": "2026-06-02",
+      "status": "unconfirmed",
+      "openWeights": false,
+      "limitedAccess": false,
+      "parameters": 962000000000
+    },
+    {
+      "id": "mai-code-1.1-flash",
+      "name": "MAI-Code-1.1-Flash",
+      "label": "1.1",
+      "family": "mai",
+      "released": "2026-08-11",
+      "status": "unconfirmed",
+      "openWeights": false,
+      "limitedAccess": false
+    },
+    {
+      "id": "mai-code-2",
+      "name": "MAI-Code-2",
+      "label": "2",
+      "family": "mai",
+      "released": "2026-11-17",
+      "status": "active",
+      "openWeights": false,
+      "limitedAccess": false,
+      "context": 1050000,
+      "maxOutput": 128000,
+      "inputPrice": 1,
+      "outputPrice": 5,
+      "inputs": [
+        "text",
+        "image"
+      ]
+    },
+    {
+      "id": "mai-code-2-flash",
+      "name": "MAI-Code-2-Flash",
+      "label": "2F",
+      "family": "mai",
+      "released": "2026-11-17",
+      "status": "active",
+      "openWeights": false,
+      "limitedAccess": false,
+      "context": 1050000,
+      "maxOutput": 128000,
+      "inputPrice": 0.1,
+      "outputPrice": 0.5,
+      "inputs": [
+        "text",
+        "image"
+      ]
+    }
+  ]
+}

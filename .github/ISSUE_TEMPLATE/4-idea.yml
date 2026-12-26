@@ -1,0 +1,16 @@
+name: Idea
+description: Suggest a change to the site
+title: 'Idea: '
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The need matters more than the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: What would help?

@@ -1,0 +1,255 @@
+{
+  "slug": "xai",
+  "name": "xAI",
+  "logo": "xai",
+  "lifecycleUrl": "https://docs.x.ai/developers/migration/may-15-retirement",
+  "officialStatus": true,
+  "syncedAt": "2026-12-26T12:47:15.995Z",
+  "families": [
+    {
+      "id": "grok",
+      "name": "Grok"
+    },
+    {
+      "id": "mini",
+      "name": "Mini"
+    },
+    {
+      "id": "code",
+      "name": "Code"
+    },
+    {
+      "id": "fast",
+      "name": "Fast"
+    }
+  ],
+  "models": [
+    {
+      "id": "grok-1",
+      "name": "Grok-1",
+      "label": "1",
+      "family": "grok",
+      "released": "2023-11-04",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 314000000000
+    },
+    {
+      "id": "grok-1.5",
+      "name": "Grok-1.5",
+      "label": "1.5",
+      "family": "grok",
+      "released": "2024-03-28",
+      "status": "unconfirmed",
+      "openWeights": false,
+      "limitedAccess": false
+    },
+    {
+      "id": "grok-2",
+      "name": "Grok-2",
+      "label": "2",
+      "family": "grok",
+      "released": "2024-08-13",
+      "status": "unconfirmed",
+      "openWeights": false,
+      "limitedAccess": false
+    },
+    {
+      "id": "grok-3",
+      "name": "Grok 3",
+      "label": "3",
+      "family": "grok",
+      "released": "2025-02-17",
+      "status": "retired",
+      "shutdownDate": "2026-05-15",
+      "replacement": "grok-4.3",
+      "openWeights": false,
+      "limitedAccess": false,
+      "capability": 138.18
+    },
+    {
+      "id": "grok-4-0709",
+      "name": "Grok 4",
+      "label": "4",
+      "family": "grok",
+      "released": "2025-07-09",
+      "status": "retired",
+      "shutdownDate": "2026-05-15",
+      "replacement": "grok-4.3",
+      "openWeights": false,
+      "limitedAccess": false,
+      "capability": 146.56
+    },
+    {
+      "id": "grok-4.1",
+      "name": "Grok 4.1",
+      "label": "4.1",
+      "family": "grok",
+      "released": "2025-11-17",
+      "status": "unconfirmed",
+      "openWeights": false,
+      "limitedAccess": false
+    },
+    {
+      "id": "grok-4.20-0309-reasoning",
+      "name": "Grok 4.20",
+      "label": "4.20",
+      "family": "grok",
+      "released": "2026-02-17",
+      "status": "active",
+      "openWeights": false,
+      "limitedAccess": false,
+      "capability": 151.69,
+      "context": 1000000,
+      "maxOutput": 30000,
+      "inputPrice": 1.25,
+      "outputPrice": 2.5,
+      "inputs": [
+        "text",
+        "image",
+        "pdf"
+      ]
+    },
+    {
+      "id": "grok-4.3",
+      "name": "Grok 4.3",
+      "label": "4.3",
+      "family": "grok",
+      "released": "2026-04-17",
+      "status": "active",
+      "openWeights": false,
+      "limitedAccess": false,
+      "capability": 149.62,
+      "context": 1000000,
+      "maxOutput": 30000,
+      "inputPrice": 1.25,
+      "outputPrice": 2.5,
+      "inputs": [
+        "text",
+        "image",
+        "pdf"
+      ]
+    },
+    {
+      "id": "grok-4.5",
+      "name": "Grok 4.5",
+      "label": "4.5",
+      "family": "grok",
+      "released": "2026-07-08",
+      "status": "active",
+      "openWeights": false,
+      "limitedAccess": false,
+      "capability": 154.74,
+      "context": 500000,
+      "maxOutput": 500000,
+      "inputPrice": 2,
+      "outputPrice": 6,
+      "inputs": [
+        "text",
+        "image",
+        "pdf"
+      ]
+    },
+    {
+      "id": "grok-4.6",
+      "name": "Grok 4.6",
+      "label": "4.6",
+      "family": "grok",
+      "released": "2026-08-12",
+      "status": "active",
+      "openWeights": false,
+      "limitedAccess": false,
+      "capability": 157.62,
+      "parameters": 1500000000000,
+      "context": 500000,
+      "maxOutput": 500000,
+      "inputPrice": 2,
+      "outputPrice": 6,
+      "inputs": [
+        "text",
+        "image",
+        "pdf"
+      ]
+    },
+    {
+      "id": "grok-4.7",
+      "name": "Grok 4.7",
+      "label": "4.7",
+      "family": "grok",
+      "released": "2026-09-21",
+      "status": "active",
+      "openWeights": false,
+      "limitedAccess": false,
+      "capability": 156.2,
+      "context": 500000,
+      "maxOutput": 500000,
+      "inputPrice": 2,
+      "outputPrice": 6,
+      "inputs": [
+        "text",
+        "image",
+        "pdf"
+      ]
+    },
+    {
+      "id": "grok-3-mini",
+      "name": "Grok 3 mini",
+      "label": "3",
+      "family": "mini",
+      "released": "2025-02-19",
+      "status": "unconfirmed",
+      "openWeights": false,
+      "limitedAccess": false,
+      "capability": 140.31
+    },
+    {
+      "id": "grok-4-fast-reasoning",
+      "name": "Grok 4 Fast",
+      "label": "4",
+      "family": "fast",
+      "released": "2025-09-19",
+      "status": "retired",
+      "shutdownDate": "2026-05-15",
+      "replacement": "grok-4.3",
+      "openWeights": false,
+      "limitedAccess": false,
+      "capability": 144.29
+    },
+    {
+      "id": "grok-4-1-fast-reasoning",
+      "name": "Grok 4.1 Fast",
+      "label": "4.1",
+      "family": "fast",
+      "released": "2025-11-19",
+      "status": "retired",
+      "shutdownDate": "2026-05-15",
+      "replacement": "grok-4.3",
+      "openWeights": false,
+      "limitedAccess": false
+    },
+    {
+      "id": "grok-code-fast-1",
+      "name": "Grok Code Fast 1",
+      "label": "1",
+      "family": "code",
+      "released": "2025-08-28",
+      "status": "retired",
+      "shutdownDate": "2026-05-15",
+      "replacement": "grok-build-0.1",
+      "openWeights": false,
+      "limitedAccess": false
+    },
+    {
+      "id": "grok-build-0.1",
+      "name": "Grok Build 0.1",
+      "label": "0.1",
+      "family": "code",
+      "released": "2026-05-29",
+      "status": "retired",
+      "shutdownDate": "2026-11-19",
+      "openWeights": false,
+      "limitedAccess": false
+    }
+  ]
+}

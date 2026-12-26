@@ -1,0 +1,115 @@
+---
+import Layout from '../components/Layout.astro';
+import Pot from '../components/Pot.astro';
+import TreeDrawing from '../components/TreeDrawing.astro';
+import { labs, today } from '../lib/labs.ts';
+import { formatDate, statusOn, STATUS_TEXT } from '../lib/status.ts';
+import { layoutTree } from '../lib/tree.ts';
+
+export const getStaticPaths = () => labs.map((lab) => ({ params: { lab: lab.slug }, props: { lab } }));
+
+const { lab } = Astro.props;
+const tree = layoutTree(lab, today);
+const families = new Map(lab.families.map((family) => [family.id, family.name]));
+const newestFirst = [...lab.models].sort((a, b) => b.released.localeCompare(a.released));
+const count = (status: string) => lab.models.filter((m) => statusOn(m, today) === status).length;
+const synced = new Date(lab.syncedAt).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' });
+const facts = Astro.site && {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'AITREES', item: new URL('/', Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: `${lab.name} models`, item: new URL(`/${lab.slug}/`, Astro.site).href },
+  ],
+};
+const payload = JSON.stringify({ ...lab, today }).replaceAll('<', '\\u003c');
+---
+
+<Layout
+  title={`${lab.name} models: active, retiring and retired | AITREES`}
+  description={`${lab.models.length} ${lab.name} models from first to latest: ${count('active')} active, ${count('retiring')} retiring, ${count('retired')} retired. Release dates, prices, context and replacements.`}
+  current={lab.slug}
+  image={lab.slug}
+  facts={facts}
+>
+  <main class="lab" id="main">
+    <div class="viewer">
+      <div class="stage-head">
+        <h1>{lab.name} model tree</h1>
+        <label class="measure">
+          Bloom size
+          <select id="measure">
+            <option value="capability">Capability</option>
+            <option value="parameters">Parameters</option>
+            <option value="context">Context window</option>
+            <option value="inputPrice">Input price</option>
+          </select>
+        </label>
+        <div class="zoom" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+          <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+        </div>
+      </div>
+      <div class="stage" id="stage">
+        <div class="plant" style={`--w:${tree.width};--h:${tree.height}`}>
+          <TreeDrawing lab={lab} />
+          <div class="stand" style={`left:${(tree.centerX / tree.width) * 100}%`}>
+            <Pot slug={lab.slug} logo={lab.logo} name={lab.name} />
+          </div>
+        </div>
+      </div>
+      <div class="time">
+        <button type="button" id="replay">Grow again</button>
+        <input type="range" id="time" min="0" max="1000" value="1000" aria-label="Date shown" aria-valuetext={formatDate(today)} />
+        <output for="time" id="date">{formatDate(today)}</output>
+        <button type="button" id="now" disabled>Today</button>
+      </div>
+    </div>
+    <aside class="panel" id="panel" aria-label="Model details">
+      <div id="overview">
+        <h2>How to read it</h2>
+        <ul class="legend">
+          <li data-status="active"><i class="key"></i><b>Active</b> {count('active')}</li>
+          <li data-status="retiring"><i class="key"></i><b>Retiring</b> {count('retiring')}, shutdown announced</li>
+          <li data-status="retired"><i class="key"></i><b>Retired</b> {count('retired')}</li>
+          {count('unconfirmed') > 0 && <li data-status="unconfirmed"><i class="key"></i><b>Unconfirmed</b> {count('unconfirmed')}, no source says</li>}
+        </ul>
+        <p>Each branch is a model family. Higher blooms are newer. Bigger blooms score higher.</p>
+        <p>A dashed edge means nobody has published that number.</p>
+        {!lab.officialStatus && <p>{lab.name} publishes no retirement page. A model counts as active here while its weights are public or it is still on sale.</p>}
+        <p class="hint-wheel">Scroll up on the tree to go back in time. Select a bloom to see the model.</p>
+        <p class="hint-touch">Drag the date to go back in time. Tap a bloom to see the model.</p>
+      </div>
+      <div id="details" hidden>
+        <button type="button" class="close" id="close" aria-label="Close details">Close</button>
+        <div id="details-body" aria-live="polite"></div>
+      </div>
+      <p class="synced">Last synced {synced} UTC</p>
+    </aside>
+  </main>
+  <section class="all" aria-labelledby="all">
+    <h2 id="all">All {lab.name} models</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-label={`Table of ${lab.name} models`}>
+      <table>
+        <thead>
+          <tr><th>Model</th><th>Family</th><th>Released</th><th>Status</th><th>Shutdown</th><th class="n">Capability</th></tr>
+        </thead>
+        <tbody>
+          {newestFirst.map((m) => (
+            <tr data-status={statusOn(m, today)}>
+              <th scope="row"><a href={`?model=${m.id}`}>{m.name}</a></th>
+              <td>{families.get(m.family)}</td>
+              <td>{formatDate(m.released)}</td>
+              <td><i class="key"></i>{STATUS_TEXT[statusOn(m, today)]}</td>
+              <td>{m.shutdownDate ? formatDate(m.shutdownDate) : m.status === 'retiring' ? 'To be announced' : ''}</td>
+              <td class="n">{m.capability?.toFixed(0) ?? 'Not scored'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <script type="application/json" id="lab-data" set:html={payload} />
+  <script>
+    import '../scripts/tree-view.ts';
+  </script>
+</Layout>

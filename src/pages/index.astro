@@ -1,0 +1,106 @@
+---
+import Layout from '../components/Layout.astro';
+import Pot from '../components/Pot.astro';
+import TreeDrawing from '../components/TreeDrawing.astro';
+import { labs, labsByUse, today } from '../lib/labs.ts';
+import { ORDERS } from '../lib/order.ts';
+import type { Entry } from '../lib/search.ts';
+import { daysBetween, formatDate, statusOn } from '../lib/status.ts';
+
+const garden = labsByUse.map((lab) => {
+  const count = (status: string) => lab.models.filter((m) => statusOn(m, today) === status).length;
+  return { lab, active: count('active'), retiring: count('retiring'), retired: count('retired'), unconfirmed: count('unconfirmed') };
+});
+const STATUSES = ['active', 'retiring', 'retired', 'unconfirmed'] as const;
+const total = (key: (typeof STATUSES)[number]) => garden.reduce((sum, item) => sum + item[key], 0);
+
+const upcoming = labs
+  .flatMap((lab) =>
+    lab.models
+      .filter((m) => m.shutdownDate && m.shutdownDate > today)
+      .map((m) => ({ lab, model: m, days: daysBetween(today, m.shutdownDate!) })),
+  )
+  .sort((a, b) => a.days - b.days);
+
+const entries = labs.flatMap((lab): Entry[] => {
+  const families = new Map(lab.families.map((family) => [family.id, family.name]));
+  return lab.models.map((m) => ({
+    id: m.id, name: m.name, lab: lab.slug, labName: lab.name, family: families.get(m.family)!,
+    status: statusOn(m, today), released: m.released, shutdown: m.shutdownDate, open: m.openWeights,
+  }));
+});
+const facts = Astro.site && [
+  { '@type': 'WebSite', name: 'AITREES', url: Astro.site.href },
+  {
+    '@type': 'Dataset',
+    name: 'Status of AI models by lab',
+    description: `Release dates, retirement dates, replacements and status of ${entries.length} models from ${labs.length} AI labs.`,
+    url: Astro.site.href,
+    dateModified: labs.map((lab) => lab.syncedAt).sort().at(-1),
+    isAccessibleForFree: true,
+    creator: { '@type': 'Organization', name: 'AITREES', url: Astro.site.href },
+  },
+];
+const payload = JSON.stringify(entries).replaceAll('<', '\\u003c');
+---
+
+<Layout
+  title="AITREES: which AI models are active, retiring or gone"
+  description={`See the models of OpenAI, Anthropic, Google, Meta, DeepSeek and ${labs.length - 5} more labs, how each family grew, and which ones are about to be retired.`}
+  image="garden"
+  facts={facts}
+>
+  <main class="garden" id="main">
+    <h1>AI models, from first release to retirement</h1>
+    <form class="finder" role="search" aria-label="Models">
+      <input type="search" id="search" placeholder="Search a model or lab" aria-label="Search a model or lab" autocomplete="off" spellcheck="false" enterkeyhint="search" />
+      <div class="filters" role="group" aria-label="Show only">
+        {STATUSES.map((status) => (
+          <button type="button" data-status={status} aria-pressed="false"><i class="key"></i>{total(status)} {status}</button>
+        ))}
+        <button type="button" id="open-weights" aria-pressed="false">Open weights</button>
+      </div>
+      <label class="sort">
+        Sort by
+        <select id="sort" autocomplete="off">
+          {Object.entries(ORDERS).map(([value, text]) => <option value={value}>{text}</option>)}
+        </select>
+      </label>
+    </form>
+    <div class="found"><p id="summary" role="status"></p><button type="button" id="clear" class="link" hidden>Clear</button></div>
+    <section class="rows" id="results" aria-label="Matching models" hidden>
+      <ol id="matches"></ol>
+      <button type="button" id="more" class="link" hidden></button>
+    </section>
+    <ul class="shelf">
+      {garden.map(({ lab, active, retiring, retired }, place) => (
+        <li data-slug={lab.slug} data-name={lab.name} data-use={place}>
+          <a href={`/${lab.slug}/`} aria-label={`${lab.name}: ${active} active, ${retiring} retiring, ${retired} retired`}>
+            <TreeDrawing lab={lab} mini />
+            <Pot slug={lab.slug} logo={lab.logo} name={lab.name} />
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="order">How much each lab is used is our estimate: reported assistant users for the largest labs, requests on OpenRouter for the rest.</p>
+    <section class="rows upcoming" aria-labelledby="upcoming">
+      <h2 id="upcoming">Next to be retired</h2>
+      <ol>
+        {upcoming.map(({ lab, model, days }) => (
+          <li>
+            <a href={`/${lab.slug}/?model=${model.id}`}>
+              <b>{model.name}</b>
+              <span>{lab.name}</span>
+              <span class="when">{formatDate(model.shutdownDate!)}</span>
+              <span class="days">in {days} {days === 1 ? 'day' : 'days'}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+  </main>
+  <script type="application/json" id="models" set:html={payload} />
+  <script>
+    import '../scripts/garden.ts';
+  </script>
+</Layout>

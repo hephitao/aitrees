@@ -1,0 +1,182 @@
+{
+  "slug": "nvidia",
+  "name": "NVIDIA",
+  "logo": "nvidia",
+  "lifecycleUrl": "https://models.dev",
+  "officialStatus": false,
+  "syncedAt": "2026-12-26T12:47:15.995Z",
+  "families": [
+    {
+      "id": "ultra",
+      "name": "Ultra"
+    },
+    {
+      "id": "nano",
+      "name": "Nano"
+    },
+    {
+      "id": "super",
+      "name": "Super"
+    },
+    {
+      "id": "compact",
+      "name": "Lightning"
+    }
+  ],
+  "models": [
+    {
+      "id": "nemotron-3-8b",
+      "name": "Nemotron-3 8B",
+      "label": "3",
+      "family": "nano",
+      "released": "2023-11-15",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 8000000000
+    },
+    {
+      "id": "llama-nemotron-nano-8b",
+      "name": "Llama Nemotron Nano 8B",
+      "label": "L8B",
+      "family": "nano",
+      "released": "2025-03-18",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 8000000000
+    },
+    {
+      "id": "nemotron-nano-9b-v2",
+      "name": "Nemotron Nano 9B v2",
+      "label": "v2",
+      "family": "nano",
+      "released": "2025-08-18",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 9000000000
+    },
+    {
+      "id": "nemotron-3-nano-30b",
+      "name": "Nemotron 3 Nano 30B",
+      "label": "3",
+      "family": "nano",
+      "released": "2025-12-15",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 31600000000
+    },
+    {
+      "id": "nemotron-4-340b",
+      "name": "Nemotron-4 340B",
+      "label": "4",
+      "family": "ultra",
+      "released": "2024-06-14",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 340000000000
+    },
+    {
+      "id": "llama-nemotron-ultra-253b",
+      "name": "Llama Nemotron Ultra 253B",
+      "label": "L",
+      "family": "ultra",
+      "released": "2025-03-18",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 253000000000
+    },
+    {
+      "id": "nemotron-3-ultra",
+      "name": "Nemotron 3 Ultra",
+      "label": "3",
+      "family": "ultra",
+      "released": "2026-06-04",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "capability": 146.79,
+      "parameters": 550000000000,
+      "context": 1000000,
+      "maxOutput": 65536,
+      "inputPrice": 0,
+      "outputPrice": 0,
+      "inputs": [
+        "text"
+      ]
+    },
+    {
+      "id": "llama-nemotron-super-49b",
+      "name": "Llama Nemotron Super 49B",
+      "label": "L",
+      "family": "super",
+      "released": "2025-03-18",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 49000000000
+    },
+    {
+      "id": "llama-nemotron-super-49b-v1.5",
+      "name": "Llama Nemotron Super 49B v1.5",
+      "label": "L1.5",
+      "family": "super",
+      "released": "2025-07-29",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 49000000000
+    },
+    {
+      "id": "nemotron-3-super",
+      "name": "Nemotron 3 Super",
+      "label": "3",
+      "family": "super",
+      "released": "2026-03-11",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 120000000000
+    },
+    {
+      "id": "nemotron-3.5-lightning",
+      "name": "Nemotron 3.5 Lightning",
+      "label": "3.5",
+      "family": "compact",
+      "released": "2026-08-11",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 30000000000,
+      "context": 1048576,
+      "maxOutput": 1048576,
+      "inputPrice": 0,
+      "outputPrice": 0,
+      "inputs": [
+        "text"
+      ]
+    },
+    {
+      "id": "nemotron-3.5-bolt",
+      "name": "Nemotron 3.5 Bolt",
+      "label": "Bolt",
+      "family": "compact",
+      "released": "2026-09-23",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 8000000000,
+      "context": 65536,
+      "maxOutput": 65536,
+      "inputPrice": 0,
+      "outputPrice": 0,
+      "inputs": [
+        "text"
+      ]
+    }
+  ]
+}

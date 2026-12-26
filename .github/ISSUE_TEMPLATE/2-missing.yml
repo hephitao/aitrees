@@ -1,0 +1,25 @@
+name: Missing model or lab
+description: Something should be in the garden and isn't
+title: 'Missing: '
+labels: [data]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Model or lab
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official page
+      description: The announcement or documentation from the lab.
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: lifecycle
+    attributes:
+      label: Retirement page
+      description: For a new lab, the page where it announces retirements, if there is one.
+      placeholder: https://

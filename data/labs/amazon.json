@@ -1,0 +1,160 @@
+{
+  "slug": "amazon",
+  "name": "Amazon",
+  "logo": "aws",
+  "lifecycleUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html",
+  "officialStatus": true,
+  "syncedAt": "2026-12-26T12:47:15.995Z",
+  "families": [
+    {
+      "id": "pro",
+      "name": "Nova Pro"
+    },
+    {
+      "id": "titan",
+      "name": "Titan"
+    },
+    {
+      "id": "lite",
+      "name": "Nova Lite"
+    },
+    {
+      "id": "micro",
+      "name": "Nova Micro"
+    },
+    {
+      "id": "premier",
+      "name": "Nova Premier"
+    },
+    {
+      "id": "ergo",
+      "name": "Ergo"
+    }
+  ],
+  "models": [
+    {
+      "id": "amazon.titan-text-express-v1",
+      "name": "Titan Text Express",
+      "label": "Ex",
+      "family": "titan",
+      "released": "2023-11-29",
+      "status": "unconfirmed",
+      "openWeights": false,
+      "limitedAccess": false
+    },
+    {
+      "id": "amazon.titan-text-premier-v1:0",
+      "name": "Titan Text Premier",
+      "label": "Pr",
+      "family": "titan",
+      "released": "2024-05-07",
+      "status": "unconfirmed",
+      "openWeights": false,
+      "limitedAccess": false
+    },
+    {
+      "id": "amazon.nova-pro-v1:0",
+      "name": "Nova Pro",
+      "label": "1",
+      "family": "pro",
+      "released": "2024-12-03",
+      "status": "active",
+      "openWeights": false,
+      "limitedAccess": false,
+      "context": 300000,
+      "maxOutput": 10000,
+      "inputPrice": 0.8,
+      "outputPrice": 3.2,
+      "inputs": [
+        "text",
+        "image",
+        "video",
+        "pdf"
+      ]
+    },
+    {
+      "id": "amazon.nova-lite-v1:0",
+      "name": "Nova Lite",
+      "label": "1",
+      "family": "lite",
+      "released": "2024-12-03",
+      "status": "active",
+      "openWeights": false,
+      "limitedAccess": false,
+      "context": 300000,
+      "maxOutput": 10000,
+      "inputPrice": 0.06,
+      "outputPrice": 0.24,
+      "inputs": [
+        "text",
+        "image",
+        "video",
+        "pdf"
+      ]
+    },
+    {
+      "id": "amazon.nova-2-lite-v1:0",
+      "name": "Nova 2 Lite",
+      "label": "2",
+      "family": "lite",
+      "released": "2025-12-02",
+      "status": "active",
+      "openWeights": false,
+      "limitedAccess": false,
+      "context": 1000000,
+      "maxOutput": 65535,
+      "inputPrice": 0.33,
+      "outputPrice": 2.75,
+      "inputs": [
+        "text",
+        "image",
+        "video",
+        "pdf"
+      ]
+    },
+    {
+      "id": "amazon.nova-micro-v1:0",
+      "name": "Nova Micro",
+      "label": "1",
+      "family": "micro",
+      "released": "2024-12-03",
+      "status": "active",
+      "openWeights": false,
+      "limitedAccess": false,
+      "context": 128000,
+      "maxOutput": 10000,
+      "inputPrice": 0.035,
+      "outputPrice": 0.14,
+      "inputs": [
+        "text"
+      ]
+    },
+    {
+      "id": "amazon.nova-premier-v1:0",
+      "name": "Nova Premier",
+      "label": "1",
+      "family": "premier",
+      "released": "2025-04-30",
+      "status": "unconfirmed",
+      "openWeights": false,
+      "limitedAccess": false
+    },
+    {
+      "id": "us.amazon.ergo-1.0",
+      "name": "Ergo 1.0",
+      "label": "1.0",
+      "family": "ergo",
+      "released": "2026-12-01",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "context": 1048576,
+      "maxOutput": 131072,
+      "inputPrice": 1.1,
+      "outputPrice": 3.3,
+      "inputs": [
+        "text"
+      ]
+    }
+  ]
+}

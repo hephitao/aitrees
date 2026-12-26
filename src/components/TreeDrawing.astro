@@ -1,0 +1,95 @@
+---
+import type { LabSnapshot } from '../lib/types.ts';
+import { today } from '../lib/labs.ts';
+import { layoutTree, radiusFor, UNKNOWN_RADIUS } from '../lib/tree.ts';
+import { bloomName, statusOn } from '../lib/status.ts';
+
+interface Props {
+  lab: LabSnapshot;
+  /** A mini tree is a picture inside a link: no labels, no controls. */
+  mini?: boolean;
+}
+
+const { lab, mini = false } = Astro.props;
+const tree = layoutTree(lab, today);
+const families = new Map(lab.families.map((family) => [family.id, family.name]));
+const clip = `grown-${lab.slug}`;
+---
+
+<svg
+  class:list={['tree', { mini }]}
+  viewBox={`0 0 ${tree.width} ${tree.height}`}
+  width={tree.width}
+  height={tree.height}
+  style={mini ? `--ratio:${(tree.width / tree.height).toFixed(4)}` : undefined}
+  role={mini ? undefined : 'group'}
+  aria-hidden={mini ? 'true' : undefined}
+  aria-label={mini ? undefined : `${lab.name} model tree. Use arrow keys to move between models.`}
+  data-tree={mini ? undefined : ''}
+  data-anchors={mini ? undefined : JSON.stringify(tree.anchors)}
+>
+  {!mini && (
+    <>
+      <defs>
+        <clipPath id={clip}>
+          <rect data-grown x="0" y="0" width={tree.width} height={tree.height} />
+        </clipPath>
+      </defs>
+      <g class="ticks" aria-hidden="true">
+        {tree.ticks.map((tick) => (
+          <>
+            <line x1="0" x2={tree.width} y1={tick.y} y2={tick.y} />
+            <text x="2" y={tick.y - 6}>{tick.year}</text>
+          </>
+        ))}
+      </g>
+    </>
+  )}
+  <g class="branches" clip-path={mini ? undefined : `url(#${clip})`}>
+    {tree.branches.map((branch) => (
+      <g data-family={branch.id}>
+        <path class="stem" d={branch.stem} />
+        {branch.shoot && <path class="shoot" d={branch.shoot} />}
+        {branch.leaves.map((leaf) => (
+          <path class="leaf" d="M0 0C6-9 18-9 25 0C18 7 7 7 0 0Z" transform={`translate(${leaf.x.toFixed(1)} ${leaf.y.toFixed(1)}) rotate(${leaf.angle})`} />
+        ))}
+      </g>
+    ))}
+  </g>
+  {!mini && <g class="saps" clip-path={`url(#${clip})`} aria-hidden="true" />}
+  {!mini && (
+    <g class="families" aria-hidden="true">
+      {tree.branches.map((branch) => (
+        <text x={branch.x} y={branch.topY - 36} data-y={branch.topY} data-family={branch.id} text-anchor="middle">{branch.name}</text>
+      ))}
+    </g>
+  )}
+  <g class="blooms">
+    {tree.blooms.map(({ model, x, y }) => {
+      const radius = radiusFor('capability', model.capability);
+      const status = statusOn(model, today);
+      return (
+        <g
+          class:list={['bloom', { unmeasured: radius === undefined }]}
+          transform={`translate(${x} ${y})`}
+          data-status={status}
+          data-id={model.id}
+          data-family={mini ? undefined : model.family}
+          data-x={mini ? undefined : x}
+          data-y={mini ? undefined : y}
+          role={mini ? undefined : 'button'}
+          tabindex={mini ? undefined : '-1'}
+          aria-label={mini ? undefined : bloomName(model, families.get(model.family)!, status)}
+        >
+          {!mini && <circle class="hit" r="26" />}
+          <g class="head" style={`--r:${(radius ?? UNKNOWN_RADIUS).toFixed(1)}`}>
+            {!mini && <circle class="halo" r="1.22" />}
+            <circle class="back" r="1" />
+            <circle class="disc" r="1" />
+          </g>
+          {!mini && <text class="version" data-long={model.label.length > 4 ? 5 : model.label.length > 3 ? 4 : undefined} text-anchor="middle" dy=".35em">{model.label}</text>}
+        </g>
+      );
+    })}
+  </g>
+</svg>

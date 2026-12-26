@@ -1,0 +1,164 @@
+{
+  "slug": "moonshot",
+  "name": "Moonshot AI",
+  "logo": "moonshot",
+  "lifecycleUrl": "https://platform.kimi.ai/docs/models",
+  "officialStatus": true,
+  "syncedAt": "2026-12-26T12:47:15.995Z",
+  "families": [
+    {
+      "id": "kimi",
+      "name": "Kimi"
+    },
+    {
+      "id": "thinking",
+      "name": "Thinking"
+    },
+    {
+      "id": "code",
+      "name": "Code"
+    }
+  ],
+  "models": [
+    {
+      "id": "kimi-k1.5",
+      "name": "Kimi k1.5",
+      "label": "1.5",
+      "family": "thinking",
+      "released": "2025-01-22",
+      "status": "unconfirmed",
+      "openWeights": false,
+      "limitedAccess": false
+    },
+    {
+      "id": "kimi-k2-thinking",
+      "name": "Kimi K2 Thinking",
+      "label": "2",
+      "family": "thinking",
+      "released": "2025-11-06",
+      "status": "retired",
+      "openWeights": true,
+      "limitedAccess": false,
+      "capability": 145.79,
+      "parameters": 1000000000000
+    },
+    {
+      "id": "kimi-dev-72b",
+      "name": "Kimi Dev 72B",
+      "label": "Dev",
+      "family": "code",
+      "released": "2025-06-16",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 72000000000
+    },
+    {
+      "id": "kimi-k2.7-code",
+      "name": "Kimi K2.7 Code",
+      "label": "2.7",
+      "family": "code",
+      "released": "2026-06-12",
+      "status": "retiring",
+      "openWeights": true,
+      "limitedAccess": false,
+      "capability": 151.02,
+      "parameters": 1040000000000,
+      "context": 262144,
+      "maxOutput": 262144,
+      "inputPrice": 0.95,
+      "outputPrice": 4,
+      "inputs": [
+        "text",
+        "image",
+        "video"
+      ]
+    },
+    {
+      "id": "kimi-k2-0711-preview",
+      "name": "Kimi K2",
+      "label": "2",
+      "family": "kimi",
+      "released": "2025-07-11",
+      "status": "retired",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 1000000000000
+    },
+    {
+      "id": "kimi-k2.5",
+      "name": "Kimi K2.5",
+      "label": "2.5",
+      "family": "kimi",
+      "released": "2026-02-02",
+      "status": "retired",
+      "openWeights": true,
+      "limitedAccess": false,
+      "capability": 148.48,
+      "parameters": 1040000000000
+    },
+    {
+      "id": "kimi-k2.6",
+      "name": "Kimi K2.6",
+      "label": "2.6",
+      "family": "kimi",
+      "released": "2026-04-20",
+      "status": "retiring",
+      "openWeights": true,
+      "limitedAccess": false,
+      "capability": 151.52,
+      "parameters": 1040000000000,
+      "context": 262144,
+      "maxOutput": 262144,
+      "inputPrice": 0.95,
+      "outputPrice": 4,
+      "inputs": [
+        "text",
+        "image",
+        "video"
+      ]
+    },
+    {
+      "id": "kimi-k3",
+      "name": "Kimi K3",
+      "label": "3",
+      "family": "kimi",
+      "released": "2026-07-16",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "capability": 158.36,
+      "parameters": 2800000000000,
+      "context": 1048576,
+      "maxOutput": 1048576,
+      "inputPrice": 3,
+      "outputPrice": 15,
+      "inputs": [
+        "text",
+        "image",
+        "video"
+      ]
+    },
+    {
+      "id": "kimi-k3.1-pro",
+      "name": "Kimi K3.1 Pro",
+      "label": "3.1",
+      "family": "kimi",
+      "released": "2026-10-23",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "capability": 161.08,
+      "parameters": 2800000000000,
+      "context": 1048576,
+      "maxOutput": 1048576,
+      "inputPrice": 2,
+      "outputPrice": 10,
+      "inputs": [
+        "text",
+        "image",
+        "video"
+      ]
+    }
+  ]
+}

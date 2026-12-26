@@ -1,0 +1,256 @@
+{
+  "slug": "cohere",
+  "name": "Cohere",
+  "logo": "cohere",
+  "lifecycleUrl": "https://docs.cohere.com/docs/deprecations",
+  "officialStatus": true,
+  "syncedAt": "2026-12-26T12:47:15.995Z",
+  "families": [
+    {
+      "id": "command",
+      "name": "Command"
+    },
+    {
+      "id": "aya",
+      "name": "Aya"
+    },
+    {
+      "id": "r",
+      "name": "R"
+    },
+    {
+      "id": "rplus",
+      "name": "R+"
+    },
+    {
+      "id": "task",
+      "name": "Specialist"
+    }
+  ],
+  "models": [
+    {
+      "id": "command",
+      "name": "Command",
+      "label": "1",
+      "family": "command",
+      "released": "2023-03-01",
+      "status": "retired",
+      "shutdownDate": "2025-09-15",
+      "openWeights": false,
+      "limitedAccess": false
+    },
+    {
+      "id": "command-a-03-2025",
+      "name": "Command A",
+      "label": "A",
+      "family": "command",
+      "released": "2025-03-13",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 111000000000,
+      "context": 256000,
+      "maxOutput": 8000,
+      "inputPrice": 2.5,
+      "outputPrice": 10,
+      "inputs": [
+        "text"
+      ]
+    },
+    {
+      "id": "command-a-plus-05-2026",
+      "name": "Command A+",
+      "label": "A+",
+      "family": "command",
+      "released": "2026-05-20",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 218000000000,
+      "context": 128000,
+      "maxOutput": 64000,
+      "inputPrice": 0,
+      "outputPrice": 0,
+      "inputs": [
+        "text",
+        "image"
+      ]
+    },
+    {
+      "id": "command-r-03-2024",
+      "name": "Command R",
+      "label": "R",
+      "family": "r",
+      "released": "2024-03-11",
+      "status": "retired",
+      "shutdownDate": "2025-09-15",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 35000000000
+    },
+    {
+      "id": "command-r-08-2024",
+      "name": "Command R (August 2024)",
+      "label": "R 2",
+      "family": "r",
+      "released": "2024-08-30",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "context": 128000,
+      "maxOutput": 4000,
+      "inputPrice": 0.15,
+      "outputPrice": 0.6,
+      "inputs": [
+        "text"
+      ]
+    },
+    {
+      "id": "command-r7b-12-2024",
+      "name": "Command R7B",
+      "label": "7B",
+      "family": "r",
+      "released": "2024-12-13",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "context": 128000,
+      "maxOutput": 4000,
+      "inputPrice": 0.0375,
+      "outputPrice": 0.15,
+      "inputs": [
+        "text"
+      ]
+    },
+    {
+      "id": "command-r-plus-04-2024",
+      "name": "Command R+",
+      "label": "R+",
+      "family": "rplus",
+      "released": "2024-04-04",
+      "status": "retired",
+      "shutdownDate": "2025-09-15",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 104000000000
+    },
+    {
+      "id": "command-r-plus-08-2024",
+      "name": "Command R+ (August 2024)",
+      "label": "R+2",
+      "family": "rplus",
+      "released": "2024-08-30",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "context": 128000,
+      "maxOutput": 4000,
+      "inputPrice": 2.5,
+      "outputPrice": 10,
+      "inputs": [
+        "text"
+      ]
+    },
+    {
+      "id": "aya-101",
+      "name": "Aya 101",
+      "label": "101",
+      "family": "aya",
+      "released": "2024-02-12",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 13000000000
+    },
+    {
+      "id": "c4ai-aya-expanse-32b",
+      "name": "Aya Expanse 32B",
+      "label": "32B",
+      "family": "aya",
+      "released": "2024-10-24",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 32300000000,
+      "context": 128000,
+      "maxOutput": 4000,
+      "inputPrice": 0.5,
+      "outputPrice": 1.5,
+      "inputs": [
+        "text"
+      ]
+    },
+    {
+      "id": "c4ai-aya-vision-32b",
+      "name": "Aya Vision 32B",
+      "label": "Vis",
+      "family": "aya",
+      "released": "2025-03-03",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 33100000000,
+      "context": 16000,
+      "maxOutput": 4000,
+      "inputs": [
+        "text",
+        "image"
+      ]
+    },
+    {
+      "id": "command-a-vision-07-2025",
+      "name": "Command A Vision",
+      "label": "Vis",
+      "family": "task",
+      "released": "2025-07-31",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 112000000000,
+      "context": 128000,
+      "maxOutput": 8000,
+      "inputPrice": 2.5,
+      "outputPrice": 10,
+      "inputs": [
+        "text",
+        "image"
+      ]
+    },
+    {
+      "id": "command-a-reasoning-08-2025",
+      "name": "Command A Reasoning",
+      "label": "Rea",
+      "family": "task",
+      "released": "2025-08-21",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 111000000000,
+      "context": 256000,
+      "maxOutput": 32000,
+      "inputPrice": 2.5,
+      "outputPrice": 10,
+      "inputs": [
+        "text"
+      ]
+    },
+    {
+      "id": "north-mini-code-1.0",
+      "name": "North Mini Code",
+      "label": "Code",
+      "family": "task",
+      "released": "2026-06-09",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 30000000000,
+      "context": 256000,
+      "maxOutput": 64000,
+      "inputPrice": 0,
+      "outputPrice": 0,
+      "inputs": [
+        "text"
+      ]
+    }
+  ]
+}

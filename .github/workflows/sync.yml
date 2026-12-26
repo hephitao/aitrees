@@ -1,0 +1,42 @@
+name: Sync model data
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: sync
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Labs that fail keep their last good file; the others still go out.
+      - id: sync
+        run: npm run sync
+        continue-on-error: true
+      # Nothing is saved unless the new data draws and builds.
+      - run: npm test
+      - run: npm run build
+      - name: Save the new data
+        run: |
+          git add data/labs
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Sync model data'
+          git push
+      # A red run is what makes GitHub email the owner.
+      - name: Report failed sources
+        if: steps.sync.outcome == 'failure'
+        run: exit 1

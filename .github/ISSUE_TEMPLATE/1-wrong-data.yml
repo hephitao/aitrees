@@ -1,0 +1,27 @@
+name: Wrong data
+description: A status, date, price or other fact is wrong or out of date
+title: 'Wrong data: '
+labels: [data]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      description: Its name, or the link to it on the site.
+      placeholder: Gemini 2.5 Flash
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What is wrong, and what should it say?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source
+      description: A page from the lab itself. We can't use news or forum posts.
+      placeholder: https://
+    validations:
+      required: true

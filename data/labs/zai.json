@@ -1,0 +1,315 @@
+{
+  "slug": "zai",
+  "name": "Z.ai",
+  "logo": "zai",
+  "lifecycleUrl": "https://docs.z.ai/guides/overview/pricing",
+  "officialStatus": true,
+  "syncedAt": "2026-12-26T12:47:15.995Z",
+  "families": [
+    {
+      "id": "glm",
+      "name": "GLM"
+    },
+    {
+      "id": "vision",
+      "name": "Vision"
+    },
+    {
+      "id": "light",
+      "name": "Air and Flash"
+    }
+  ],
+  "models": [
+    {
+      "id": "chatglm3-6b",
+      "name": "ChatGLM3 6B",
+      "label": "3",
+      "family": "glm",
+      "released": "2023-10-27",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 6000000000
+    },
+    {
+      "id": "glm-4",
+      "name": "GLM-4",
+      "label": "4",
+      "family": "glm",
+      "released": "2024-01-17",
+      "status": "unconfirmed",
+      "openWeights": false,
+      "limitedAccess": false
+    },
+    {
+      "id": "glm-4-plus",
+      "name": "GLM-4-Plus",
+      "label": "4+",
+      "family": "glm",
+      "released": "2024-08-29",
+      "status": "unconfirmed",
+      "openWeights": false,
+      "limitedAccess": false
+    },
+    {
+      "id": "glm-4.5",
+      "name": "GLM-4.5",
+      "label": "4.5",
+      "family": "glm",
+      "released": "2025-07-28",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 355000000000,
+      "context": 131072,
+      "maxOutput": 98304,
+      "inputPrice": 0.6,
+      "outputPrice": 2.2,
+      "inputs": [
+        "text"
+      ]
+    },
+    {
+      "id": "glm-4.6",
+      "name": "GLM-4.6",
+      "label": "4.6",
+      "family": "glm",
+      "released": "2025-09-30",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 357000000000,
+      "context": 202752,
+      "maxOutput": 131072,
+      "inputPrice": 0.6,
+      "outputPrice": 2.2,
+      "inputs": [
+        "text"
+      ]
+    },
+    {
+      "id": "glm-4.7",
+      "name": "GLM-4.7",
+      "label": "4.7",
+      "family": "glm",
+      "released": "2025-12-22",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "capability": 143.81,
+      "parameters": 358000000000,
+      "context": 202752,
+      "maxOutput": 131072,
+      "inputPrice": 0.6,
+      "outputPrice": 2.2,
+      "inputs": [
+        "text"
+      ]
+    },
+    {
+      "id": "glm-5",
+      "name": "GLM-5",
+      "label": "5",
+      "family": "glm",
+      "released": "2026-02-12",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "capability": 146.32,
+      "parameters": 744000000000,
+      "context": 202752,
+      "maxOutput": 131072,
+      "inputPrice": 1,
+      "outputPrice": 3.2,
+      "inputs": [
+        "text"
+      ]
+    },
+    {
+      "id": "glm-5.1",
+      "name": "GLM-5.1",
+      "label": "5.1",
+      "family": "glm",
+      "released": "2026-04-07",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "capability": 150.35,
+      "parameters": 754000000000,
+      "context": 202752,
+      "maxOutput": 131072,
+      "inputPrice": 1.4,
+      "outputPrice": 4.4,
+      "inputs": [
+        "text"
+      ]
+    },
+    {
+      "id": "glm-5.2",
+      "name": "GLM-5.2",
+      "label": "5.2",
+      "family": "glm",
+      "released": "2026-06-16",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "capability": 153,
+      "parameters": 744000000000,
+      "context": 1000000,
+      "maxOutput": 131072,
+      "inputPrice": 1.4,
+      "outputPrice": 4.4,
+      "inputs": [
+        "text"
+      ]
+    },
+    {
+      "id": "glm-5.3",
+      "name": "GLM-5.3",
+      "label": "5.3",
+      "family": "glm",
+      "released": "2026-08-14",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "capability": 156.81,
+      "parameters": 744000000000,
+      "context": 1000000,
+      "maxOutput": 131072,
+      "inputPrice": 1.4,
+      "outputPrice": 4.4,
+      "inputs": [
+        "text"
+      ]
+    },
+    {
+      "id": "glm-5.4",
+      "name": "GLM-5.4",
+      "label": "5.4",
+      "family": "glm",
+      "released": "2026-11-23",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "capability": 157.52,
+      "context": 1000000,
+      "maxOutput": 131072,
+      "inputPrice": 1.4,
+      "outputPrice": 4.4,
+      "inputs": [
+        "text",
+        "image",
+        "video",
+        "pdf"
+      ]
+    },
+    {
+      "id": "glm-4.5-air",
+      "name": "GLM-4.5-Air",
+      "label": "4.5",
+      "family": "light",
+      "released": "2025-07-28",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 106000000000,
+      "context": 131072,
+      "maxOutput": 98304,
+      "inputPrice": 0.2,
+      "outputPrice": 1.1,
+      "inputs": [
+        "text"
+      ]
+    },
+    {
+      "id": "glm-4.7-flash",
+      "name": "GLM-4.7-Flash",
+      "label": "4.7",
+      "family": "light",
+      "released": "2026-01-19",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 30000000000,
+      "context": 202752,
+      "maxOutput": 131072,
+      "inputPrice": 0,
+      "outputPrice": 0,
+      "inputs": [
+        "text"
+      ]
+    },
+    {
+      "id": "glm-5.3-flash",
+      "name": "GLM-5.3-Flash",
+      "label": "5.3",
+      "family": "light",
+      "released": "2026-08-20",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "capability": 153.42,
+      "parameters": 320000000000,
+      "context": 1000000,
+      "maxOutput": 131072,
+      "inputPrice": 0.15,
+      "outputPrice": 0.5,
+      "inputs": [
+        "text",
+        "image",
+        "video",
+        "pdf"
+      ]
+    },
+    {
+      "id": "glm-4v-9b",
+      "name": "GLM-4V 9B",
+      "label": "4",
+      "family": "vision",
+      "released": "2024-06-18",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 9000000000
+    },
+    {
+      "id": "glm-4.5v",
+      "name": "GLM-4.5V",
+      "label": "4.5",
+      "family": "vision",
+      "released": "2025-08-15",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "parameters": 108000000000,
+      "context": 65536,
+      "maxOutput": 16384,
+      "inputPrice": 0.6,
+      "outputPrice": 1.8,
+      "inputs": [
+        "text",
+        "image",
+        "video"
+      ]
+    },
+    {
+      "id": "glm-4.6v",
+      "name": "GLM-4.6V",
+      "label": "4.6",
+      "family": "vision",
+      "released": "2025-12-08",
+      "status": "active",
+      "openWeights": true,
+      "limitedAccess": false,
+      "context": 131072,
+      "maxOutput": 32768,
+      "inputPrice": 0.3,
+      "outputPrice": 0.9,
+      "inputs": [
+        "text",
+        "image",
+        "video"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+---
+import { logoFor } from '../lib/logos.ts';
+
+interface Props { slug: string; logo: string; name: string }
+const { slug, logo, name } = Astro.props;
+---
+
+<div class="pot" style={`view-transition-name: pot-${slug}`}>
+  <span class="pot-rim"></span>
+  <span class="pot-body">
+    <span class="pot-logo" set:html={logoFor(logo)} />
+    <span class:list={['pot-name', { long: name.length > 9 }]}>{name}</span>
+  </span>
+</div>

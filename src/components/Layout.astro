@@ -1,0 +1,139 @@
+---
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/public-sans';
+import '../styles/site.css';
+import displayFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
+import textFont from '@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2?url';
+import { labs } from '../lib/labs.ts';
+import { logoFor } from '../lib/logos.ts';
+import { REPO_URL } from '../lib/site.ts';
+import Mark from './Mark.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  current?: string;
+  /** Name of the link preview picture in /og/. Pages without one stay out of search results. */
+  image?: string;
+  /** Structured data for search engines. */
+  facts?: object;
+}
+const { title, description, current, image, facts } = Astro.props;
+const address = Astro.site && image ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const jsonLd = facts && JSON.stringify({ '@context': 'https://schema.org', ...(Array.isArray(facts) ? { '@graph': facts } : facts) }).replaceAll('<', '\\u003c');
+---
+
+<!doctype html>
+<html lang="en" data-look="daylight">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#e6eee9" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {/* Without these the text jumps when the fonts arrive. */}
+    {[displayFont, textFont].map((font) => <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />)}
+    {!image && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AITREES" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {address && (
+      <>
+        <link rel="canonical" href={address} />
+        <meta property="og:url" content={address} />
+        <meta property="og:image" content={new URL(`/og/${image}.png`, Astro.site).href} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={title} />
+        <meta name="twitter:card" content="summary_large_image" />
+      </>
+    )}
+    {jsonLd && <script is:inline type="application/ld+json" set:html={jsonLd} />}
+    <style is:inline>
+      /* Inline: the browser decides on the transition before the stylesheet arrives. */
+      @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+    </style>
+    <script is:inline>
+      // Runs before first paint, so neither the style nor the tree flashes.
+      (() => {
+        const root = document.documentElement;
+        // Daylight unless this visitor chose night before. Storage can be blocked.
+        try {
+          if (localStorage.getItem('look') === 'night') {
+            root.dataset.look = 'night';
+            document.querySelector('meta[name=theme-color]').content = '#101917';
+          }
+        } catch {}
+        // The browser may skip a page transition (busy, resized). That is fine: the page still opens.
+        for (const type of ['pageswap', 'pagereveal']) {
+          addEventListener(type, ({ viewTransition }) => {
+            viewTransition?.ready.catch(() => {});
+            viewTransition?.finished.catch(() => {});
+            viewTransition?.updateCallbackDone.catch(() => {});
+          });
+        }
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          root.classList.add('intro');
+          setTimeout(() => root.classList.remove('intro'), 3000);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <a class="wordmark" href="/"><Mark />AITREES</a>
+      <button type="button" class="labs-button" popovertarget="labs">Labs</button>
+      <nav id="labs" popover aria-label="Labs">
+        {labs.map((lab) => (
+          <a href={`/${lab.slug}/`} aria-current={lab.slug === current ? 'page' : undefined}>
+            <span set:html={logoFor(lab.logo)} />{lab.name}
+          </a>
+        ))}
+      </nav>
+      <div class="tools">
+      {(REPO_URL || import.meta.env.DEV) && (
+        <a class="github" href={REPO_URL || '#'} aria-label="AITREES on GitHub" set:html={logoFor('github')} />
+      )}
+      <button type="button" class="theme" id="theme" aria-pressed="false" aria-label="Night mode">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" /><path d="M12 2.5v2.5M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300 7 7M17 17l1.700 1.700M18.700 5.300 17 7M7 17l-1.700 1.700" /></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z" /></svg>
+      </button>
+      </div>
+    </header>
+    <slot />
+    <footer class="credits">
+      <p>
+        Retirement dates come from each lab's own documentation. Labs without a retirement page show what models.dev lists. Release dates and capability scores are by{' '}
+        <a href="https://epoch.ai/data/ai-models">Epoch AI</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).
+        Prices and context sizes are from <a href="https://models.dev">models.dev</a>.
+      </p>
+      <p>AITREES is independent and not affiliated with any lab shown here. Logos belong to their owners.</p>
+    </footer>
+    <script>
+      const root = document.documentElement;
+      const button = document.querySelector<HTMLButtonElement>('#theme')!;
+      const bar = document.querySelector<HTMLMetaElement>('meta[name=theme-color]')!;
+      const show = () => {
+        const night = root.dataset.look === 'night';
+        button.setAttribute('aria-pressed', String(night));
+        bar.content = night ? '#101917' : '#e6eee9';
+      };
+      show();
+      button.addEventListener('click', () => {
+        root.classList.add('dusk');
+        root.dataset.look = root.dataset.look === 'night' ? 'daylight' : 'night';
+        show();
+        setTimeout(() => root.classList.remove('dusk'), 600);
+        try {
+          localStorage.setItem('look', root.dataset.look);
+        } catch {
+          // Private windows may refuse; the choice then lasts for this page only.
+        }
+      });
+    </script>
+  </body>
+</html>

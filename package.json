@@ -1,0 +1,36 @@
+{
+  "name": "aitrees",
+  "private": true,
+  "description": "AI labs as potted trees: which models are active, retiring or gone",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "vite preview --outDir dist",
+    "check": "astro check",
+    "sync": "node scripts/sync.ts",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^6.0.0",
+    "@fontsource-variable/public-sans": "^6.0.0",
+    "astro": "^7.4.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@lobehub/icons-static-svg": "^1.107.0",
+    "@playwright/test": "^1.66.1",
+    "@types/fontkit": "^2.0.9",
+    "@types/node": "^26.6.12",
+    "fontkit": "^3.1.1",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

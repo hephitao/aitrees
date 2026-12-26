@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency: sync
 
@@ -14,6 +14,10 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: write
+    outputs:
+      saved: ${{ steps.save.outputs.saved }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -29,14 +33,34 @@ jobs:
       - run: npm test
       - run: npm run build
       - name: Save the new data
+        id: save
         run: |
           git add data/labs
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Sync model data'
+          # Someone may have pushed while this was running.
+          git pull --rebase
           git push
-      # A red run is what makes GitHub email the owner.
+          echo 'saved=true' >> "$GITHUB_OUTPUT"
       - name: Report failed sources
         if: steps.sync.outcome == 'failure'
         run: exit 1
+
+  # A push made by a workflow doesn't start other workflows, so the deploy is called from here.
+  # One failed source doesn't stop it: the other labs have new data.
+  deploy:
+    needs: sync
+    if: ${{ !cancelled() && needs.sync.outputs.saved == 'true' }}
+    uses: ./.github/workflows/deploy.yml
+    secrets: inherit
+
+  alert:
+    needs: [sync, deploy]
+    if: ${{ !cancelled() }}
+    permissions:
+      issues: write
+    uses: ./.github/workflows/alert.yml
+    with:
+      failed: ${{ contains(needs.*.result, 'failure') }}

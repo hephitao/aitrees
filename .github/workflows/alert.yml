@@ -1,0 +1,33 @@
+name: Alert
+
+# Keeps one open issue per workflow while it is failing, and closes it when it works again.
+on:
+  workflow_call:
+    inputs:
+      failed:
+        type: boolean
+        required: true
+
+permissions:
+  issues: write
+
+jobs:
+  alert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          FAILED: ${{ inputs.failed }}
+          TITLE: 'Failing: ${{ github.workflow }}'
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          issue=$(gh issue list --state open --author 'app/github-actions' --limit 100 --json number,title --jq "map(select(.title == \"$TITLE\"))[0].number // empty")
+          if [ "$FAILED" = true ] && [ -z "$issue" ]; then
+            gh issue create --title "$TITLE" --assignee "$GITHUB_REPOSITORY_OWNER" --body "The site keeps its last good version. What went wrong: $RUN
+
+          This issue closes by itself when the workflow succeeds again."
+          elif [ "$FAILED" = false ] && [ -n "$issue" ]; then
+            gh issue close "$issue" --comment "Working again: $RUN"
+          fi

@@ -10,6 +10,14 @@
 </p>
 
 <p align="center">
+  <a href="https://aitrees.pages.dev"><b>aitrees.pages.dev</b></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/hephitao/aitrees/actions/workflows/checks.yml"><img src="https://github.com/hephitao/aitrees/actions/workflows/checks.yml/badge.svg?branch=main" alt="Checks"></a>
+</p>
+
+<p align="center">
   <a href="LICENSE">MIT license</a> ·
   <a href="CONTRIBUTING.md">Contributing</a> ·
   <a href="#where-the-data-comes-from">Data sources</a>
@@ -56,7 +64,9 @@ Then open <http://localhost:4321>.
 
 The browser tests need `npx playwright install chromium` once, and a fresh `npm run build`.
 
-Before you publish a copy, set its address in [`src/lib/site.ts`](src/lib/site.ts). That turns on the sitemap, canonical links and the pictures shown when someone shares a link. To try it without editing anything, run `SITE_URL=https://example.com npm run build`.
+Every push to `main` that passes the checks goes live on Cloudflare Pages, and so does each sync, every six hours. If one of them fails, the site keeps its last good version and an issue opens in this repository.
+
+To publish a copy, set its address in [`src/lib/site.ts`](src/lib/site.ts) and `PROJECT` in [`deploy.yml`](.github/workflows/deploy.yml), then add the secrets `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` to your repository.
 
 ## Where the data comes from
 

@@ -1,0 +1,62 @@
+name: Deploy
+
+# Called by Checks (after a push to main) and by Sync model data.
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: deploy
+
+env:
+  PROJECT: aitrees
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Always the newest main: an older run must not bring back older data.
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Create the Cloudflare project the first time
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          projects="https://api.cloudflare.com/client/v4/accounts/$ACCOUNT/pages/projects"
+          call() { curl -sS -o reply.json -w '%{http_code}' -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' "$@"; }
+          code=$(call "$projects/$PROJECT")
+          if [ "$code" = 404 ]; then
+            code=$(call "$projects" --data "{\"name\":\"$PROJECT\",\"production_branch\":\"main\"}")
+          fi
+          if [ "$code" != 200 ]; then
+            echo "::error::Cloudflare answered $code: $(jq -c '.errors' reply.json)"
+            exit 1
+          fi
+          # Cloudflare adds a suffix when the name is taken, and then every link in the site would be wrong.
+          given=$(jq -r '.result.subdomain' reply.json)
+          if [ "$given" != "$PROJECT.pages.dev" ] && ! grep -qF "SITE_URL = 'https://$given'" src/lib/site.ts; then
+            echo "::error::Cloudflare gave the address $given. Set it as SITE_URL in src/lib/site.ts."
+            exit 1
+          fi
+      - name: Upload
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.177.0 pages deploy dist --project-name "$PROJECT" --branch main --commit-dirty=true
+      - name: Check that the site answers
+        run: |
+          address=$(sed -n "s/^export const SITE_URL = '\(.*\)';/\1/p" src/lib/site.ts)
+          # A new address can take a few minutes to work.
+          curl -sSf --retry 20 --retry-delay 15 --retry-all-errors --max-time 20 -o page.html "$address/openai/"
+          grep -q 'OpenAI model tree' page.html

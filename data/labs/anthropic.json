@@ -4,7 +4,7 @@
   "logo": "anthropic",
   "lifecycleUrl": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
   "officialStatus": true,
-  "syncedAt": "2026-12-28T06:33:25.899Z",
+  "syncedAt": "2026-12-28T22:28:28.583Z",
   "families": [
     {
       "id": "claude",
@@ -74,7 +74,7 @@
       "replacement": "claude-opus-4-8",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 117.43
+      "capability": 117.58
     },
     {
       "id": "claude-2.1",
@@ -88,7 +88,7 @@
       "replacement": "claude-opus-4-8",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 116.5
+      "capability": 116.58
     },
     {
       "id": "claude-instant-1.2",
@@ -116,7 +116,7 @@
       "replacement": "claude-opus-4-8",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 125.91
+      "capability": 125.96
     },
     {
       "id": "claude-opus-4-20250514",
@@ -130,7 +130,7 @@
       "replacement": "claude-opus-4-8",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 143.14
+      "capability": 143.13
     },
     {
       "id": "claude-opus-4-1-20250805",
@@ -144,7 +144,7 @@
       "replacement": "claude-opus-4-8",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 144.23
+      "capability": 144.22
     },
     {
       "id": "claude-opus-4-5-20251101",
@@ -158,7 +158,7 @@
       "replacement": "claude-opus-5-6",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 151.12,
+      "capability": 151.11,
       "context": 200000,
       "maxOutput": 64000,
       "inputPrice": 5,
@@ -179,7 +179,7 @@
       "notBefore": "2027-02-05",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 155.96,
+      "capability": 155.99,
       "context": 1000000,
       "maxOutput": 128000,
       "inputPrice": 5,
@@ -200,7 +200,7 @@
       "notBefore": "2027-04-16",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 156.92,
+      "capability": 156.93,
       "context": 1000000,
       "maxOutput": 128000,
       "inputPrice": 5,
@@ -221,7 +221,7 @@
       "notBefore": "2027-05-28",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 159.6,
+      "capability": 159.61,
       "context": 1000000,
       "maxOutput": 128000,
       "inputPrice": 5,
@@ -242,7 +242,7 @@
       "notBefore": "2027-07-24",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 164.26,
+      "capability": 164.24,
       "context": 1000000,
       "maxOutput": 128000,
       "inputPrice": 5,
@@ -263,7 +263,7 @@
       "notBefore": "2027-09-22",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 168.29,
+      "capability": 168.27,
       "context": 1000000,
       "maxOutput": 128000,
       "inputPrice": 4,
@@ -284,7 +284,7 @@
       "notBefore": "2027-12-21",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 174.7,
+      "capability": 175.79,
       "context": 1000000,
       "maxOutput": 128000,
       "inputPrice": 4,
@@ -335,7 +335,7 @@
       "replacement": "claude-sonnet-5-5",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 133.12
+      "capability": 133.09
     },
     {
       "id": "claude-3-7-sonnet-20250219",
@@ -349,7 +349,7 @@
       "replacement": "claude-sonnet-5-5",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 141.26
+      "capability": 141.23
     },
     {
       "id": "claude-sonnet-4-20250514",
@@ -363,7 +363,7 @@
       "replacement": "claude-sonnet-5-5",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 142
+      "capability": 141.95
     },
     {
       "id": "claude-sonnet-4-5-20250929",
@@ -377,7 +377,7 @@
       "replacement": "claude-sonnet-5-6",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 147.14
+      "capability": 147.11
     },
     {
       "id": "claude-sonnet-4-6",
@@ -389,7 +389,7 @@
       "notBefore": "2027-02-17",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 151.88,
+      "capability": 151.87,
       "context": 1000000,
       "maxOutput": 128000,
       "inputPrice": 3,
@@ -431,7 +431,7 @@
       "notBefore": "2027-09-28",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 165.94,
+      "capability": 165.91,
       "context": 1000000,
       "maxOutput": 128000,
       "inputPrice": 2,
@@ -452,7 +452,7 @@
       "notBefore": "2027-12-21",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 168.94,
+      "capability": 169.04,
       "context": 1000000,
       "maxOutput": 128000,
       "inputPrice": 2,
@@ -475,7 +475,7 @@
       "replacement": "claude-haiku-4-5-20251001",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 118.14
+      "capability": 118.21
     },
     {
       "id": "claude-3-5-haiku-20241022",
@@ -489,7 +489,7 @@
       "replacement": "claude-haiku-4-5-20251001",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 124.62
+      "capability": 124.69
     },
     {
       "id": "claude-haiku-4-5-20251001",
@@ -501,7 +501,7 @@
       "notBefore": "2026-10-15",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 141.9,
+      "capability": 141.88,
       "context": 200000,
       "maxOutput": 64000,
       "inputPrice": 1,
@@ -522,7 +522,7 @@
       "notBefore": "2027-10-07",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 160.05,
+      "capability": 160.04,
       "context": 1000000,
       "maxOutput": 128000,
       "inputPrice": 0.1,
@@ -576,7 +576,7 @@
       "notBefore": "2027-06-09",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 163.62,
+      "capability": 163.6,
       "context": 1000000,
       "maxOutput": 128000,
       "inputPrice": 10,
@@ -597,7 +597,7 @@
       "notBefore": "2027-09-01",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 166.26,
+      "capability": 166.24,
       "context": 1000000,
       "maxOutput": 128000,
       "inputPrice": 10,
@@ -618,7 +618,7 @@
       "notBefore": "2027-11-09",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 172.09,
+      "capability": 172.07,
       "context": 1000000,
       "maxOutput": 128000,
       "inputPrice": 8,

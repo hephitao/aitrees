@@ -4,7 +4,7 @@
   "logo": "xai",
   "lifecycleUrl": "https://docs.x.ai/developers/migration/may-15-retirement",
   "officialStatus": true,
-  "syncedAt": "2026-12-28T06:33:25.899Z",
+  "syncedAt": "2026-12-28T22:28:28.583Z",
   "families": [
     {
       "id": "grok",
@@ -66,7 +66,7 @@
       "replacement": "grok-4.3",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 138.18
+      "capability": 138.15
     },
     {
       "id": "grok-4-0709",
@@ -79,7 +79,7 @@
       "replacement": "grok-4.3",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 146.56
+      "capability": 146.55
     },
     {
       "id": "grok-4.1",
@@ -100,7 +100,7 @@
       "status": "active",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 151.69,
+      "capability": 151.71,
       "context": 1000000,
       "maxOutput": 30000,
       "inputPrice": 1.25,
@@ -120,7 +120,7 @@
       "status": "active",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 149.62,
+      "capability": 149.59,
       "context": 1000000,
       "maxOutput": 30000,
       "inputPrice": 1.25,
@@ -140,7 +140,7 @@
       "status": "active",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 154.74,
+      "capability": 154.75,
       "context": 500000,
       "maxOutput": 500000,
       "inputPrice": 2,
@@ -181,7 +181,7 @@
       "status": "active",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 156.2,
+      "capability": 156.21,
       "context": 500000,
       "maxOutput": 500000,
       "inputPrice": 2,
@@ -214,7 +214,7 @@
       "replacement": "grok-4.3",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 144.29
+      "capability": 144.27
     },
     {
       "id": "grok-4-1-fast-reasoning",

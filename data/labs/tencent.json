@@ -4,7 +4,7 @@
   "logo": "tencent",
   "lifecycleUrl": "https://docs.cloudbase.net/en/ai/deprecated-models",
   "officialStatus": true,
-  "syncedAt": "2026-12-28T06:33:25.899Z",
+  "syncedAt": "2026-12-28T22:28:28.583Z",
   "families": [
     {
       "id": "hy",
@@ -106,7 +106,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 160.29,
+      "capability": 160.34,
       "parameters": 771230000000,
       "context": 1048576,
       "maxOutput": 65536,

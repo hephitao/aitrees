@@ -4,7 +4,7 @@
   "logo": "thinkingmachines",
   "lifecycleUrl": "https://tinker-docs.thinkingmachines.ai/tinker/model-deprecations/",
   "officialStatus": true,
-  "syncedAt": "2026-12-28T06:33:25.899Z",
+  "syncedAt": "2026-12-28T22:28:28.583Z",
   "families": [
     {
       "id": "inkling",
@@ -30,7 +30,7 @@
       "shutdownDate": "2026-12-14",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 147.92,
+      "capability": 147.91,
       "parameters": 975000000000
     },
     {
@@ -42,7 +42,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 150.49,
+      "capability": 150.45,
       "parameters": 276000000000,
       "context": 65536,
       "maxOutput": 65536,
@@ -62,7 +62,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 158.46,
+      "capability": 158.45,
       "parameters": 594000000000,
       "context": 1048576,
       "maxOutput": 262144,
@@ -82,7 +82,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 150.96,
+      "capability": 150.95,
       "parameters": 26400000000,
       "context": 1048576,
       "maxOutput": 65536,

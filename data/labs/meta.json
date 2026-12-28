@@ -4,7 +4,7 @@
   "logo": "meta",
   "lifecycleUrl": "https://models.dev",
   "officialStatus": false,
-  "syncedAt": "2026-12-28T06:33:25.899Z",
+  "syncedAt": "2026-12-28T22:28:28.583Z",
   "families": [
     {
       "id": "llama",
@@ -56,7 +56,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 100.69,
+      "capability": 100.72,
       "parameters": 65200000000
     },
     {
@@ -68,7 +68,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 104.6,
+      "capability": 104.63,
       "parameters": 70000000000
     },
     {
@@ -80,7 +80,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 121.59,
+      "capability": 121.63,
       "parameters": 70000000000
     },
     {
@@ -92,7 +92,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 128.24,
+      "capability": 128.23,
       "parameters": 405000000000
     },
     {
@@ -104,7 +104,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 123.34,
+      "capability": 123.35,
       "parameters": 88600000000
     },
     {
@@ -116,7 +116,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 126.55,
+      "capability": 126.62,
       "parameters": 70000000000
     },
     {
@@ -128,7 +128,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 132.27,
+      "capability": 132.23,
       "parameters": 400000000000
     },
     {
@@ -140,7 +140,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 75.63,
+      "capability": 75.85,
       "parameters": 6700000000
     },
     {
@@ -152,7 +152,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 81.91,
+      "capability": 82.01,
       "parameters": 7000000000
     },
     {
@@ -164,7 +164,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 109.8,
+      "capability": 110.11,
       "parameters": 8000000000
     },
     {
@@ -176,7 +176,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 110.83,
+      "capability": 111,
       "parameters": 8000000000
     },
     {
@@ -199,7 +199,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 128.19,
+      "capability": 128.23,
       "parameters": 109000000000
     },
     {
@@ -211,7 +211,7 @@
       "status": "unconfirmed",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 151.93
+      "capability": 151.91
     },
     {
       "id": "muse-spark-1.1",
@@ -222,7 +222,7 @@
       "status": "active",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 154.59,
+      "capability": 154.54,
       "context": 1048576,
       "maxOutput": 131072,
       "inputPrice": 1.25,
@@ -266,7 +266,7 @@
       "status": "active",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 158.15,
+      "capability": 158.14,
       "context": 1048576,
       "maxOutput": 131072,
       "inputPrice": 1.25,
@@ -322,7 +322,7 @@
       "status": "active",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 158.09,
+      "capability": 158.07,
       "context": 1048576,
       "maxOutput": 524288,
       "inputPrice": 0.1,
@@ -344,7 +344,7 @@
       "status": "active",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 160.28,
+      "capability": 160.29,
       "context": 1048576,
       "maxOutput": 524288,
       "inputPrice": 0.07,
@@ -377,7 +377,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 156.81,
+      "capability": 156.82,
       "parameters": 30000000000
     }
   ]

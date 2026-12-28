@@ -4,7 +4,7 @@
   "logo": "moonshot",
   "lifecycleUrl": "https://platform.kimi.ai/docs/models",
   "officialStatus": true,
-  "syncedAt": "2026-12-28T06:33:25.899Z",
+  "syncedAt": "2026-12-28T22:28:28.583Z",
   "families": [
     {
       "id": "kimi",
@@ -39,7 +39,7 @@
       "status": "retired",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 145.79,
+      "capability": 145.74,
       "parameters": 1000000000000
     },
     {
@@ -62,7 +62,7 @@
       "status": "retiring",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 151.02,
+      "capability": 151.01,
       "parameters": 1040000000000,
       "context": 262144,
       "maxOutput": 262144,
@@ -94,7 +94,7 @@
       "status": "retired",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 148.48,
+      "capability": 148.49,
       "parameters": 1040000000000
     },
     {
@@ -106,7 +106,7 @@
       "status": "retiring",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 151.52,
+      "capability": 151.51,
       "parameters": 1040000000000,
       "context": 262144,
       "maxOutput": 262144,
@@ -127,7 +127,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 158.36,
+      "capability": 158.34,
       "parameters": 2800000000000,
       "context": 1048576,
       "maxOutput": 1048576,
@@ -148,7 +148,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 161.08,
+      "capability": 161.04,
       "parameters": 2800000000000,
       "context": 1048576,
       "maxOutput": 1048576,

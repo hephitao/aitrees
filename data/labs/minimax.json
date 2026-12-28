@@ -4,7 +4,7 @@
   "logo": "minimax",
   "lifecycleUrl": "https://platform.minimax.io/docs/faq/models",
   "officialStatus": true,
-  "syncedAt": "2026-12-28T06:33:25.899Z",
+  "syncedAt": "2026-12-28T22:28:28.583Z",
   "families": [
     {
       "id": "m",
@@ -124,7 +124,7 @@
       "shutdownDate": "2026-11-18",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 145.65,
+      "capability": 145.63,
       "parameters": 229000000000,
       "context": 204800,
       "maxOutput": 131072,
@@ -163,7 +163,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 148.75,
+      "capability": 148.76,
       "parameters": 428000000000,
       "context": 1000000,
       "maxOutput": 524288,

@@ -4,7 +4,7 @@
   "logo": "deepseek",
   "lifecycleUrl": "https://api-docs.deepseek.com/updates",
   "officialStatus": true,
-  "syncedAt": "2026-12-28T06:33:25.899Z",
+  "syncedAt": "2026-12-28T22:28:28.583Z",
   "families": [
     {
       "id": "v",
@@ -37,7 +37,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 74.63,
+      "capability": 74.8,
       "parameters": 33000000000
     },
     {
@@ -93,7 +93,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 131.74,
+      "capability": 131.53,
       "parameters": 671000000000
     },
     {
@@ -105,7 +105,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 135.35,
+      "capability": 135.31,
       "parameters": 671000000000
     },
     {
@@ -117,7 +117,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 140.72,
+      "capability": 140.69,
       "parameters": 671000000000
     },
     {
@@ -129,7 +129,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 144.44,
+      "capability": 144.42,
       "parameters": 671000000000
     },
     {
@@ -141,7 +141,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 145.95,
+      "capability": 145.99,
       "parameters": 671000000000
     },
     {
@@ -153,7 +153,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 138.64,
+      "capability": 138.57,
       "parameters": 671000000000
     },
     {
@@ -165,7 +165,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 140.85,
+      "capability": 140.81,
       "parameters": 671000000000
     },
     {
@@ -177,7 +177,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 149.94,
+      "capability": 149.9,
       "parameters": 1600000000000
     },
     {
@@ -189,7 +189,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 155.68,
+      "capability": 155.7,
       "parameters": 1600000000000,
       "context": 1048576,
       "maxOutput": 393216,
@@ -209,7 +209,7 @@
       "shutdownDate": "2026-09-10",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 146.65,
+      "capability": 146.59,
       "parameters": 284000000000,
       "context": 1048576,
       "maxOutput": 393216,
@@ -250,7 +250,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 156.66,
+      "capability": 156.6,
       "parameters": 552000000000
     },
     {

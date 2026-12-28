@@ -4,7 +4,7 @@
   "logo": "microsoft",
   "lifecycleUrl": "https://models.dev",
   "officialStatus": false,
-  "syncedAt": "2026-12-28T06:33:25.899Z",
+  "syncedAt": "2026-12-28T22:28:28.583Z",
   "families": [
     {
       "id": "phi",
@@ -48,7 +48,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 66.37,
+      "capability": 66.54,
       "parameters": 1300000000
     },
     {
@@ -60,7 +60,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 95.63,
+      "capability": 95.71,
       "parameters": 2700000000
     },
     {
@@ -72,7 +72,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 129.7,
+      "capability": 129.69,
       "parameters": 14000000000
     },
     {

@@ -4,7 +4,7 @@
   "logo": "openai",
   "lifecycleUrl": "https://developers.openai.com/api/docs/deprecations",
   "officialStatus": true,
-  "syncedAt": "2026-12-29T07:07:42.934Z",
+  "syncedAt": "2026-12-29T19:58:04.679Z",
   "families": [
     {
       "id": "gpt",
@@ -113,7 +113,7 @@
       "replacement": "gpt-5.6-sol",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 119.99
+      "capability": 119.84
     },
     {
       "id": "gpt-4-turbo",
@@ -127,7 +127,7 @@
       "replacement": "gpt-5.6-sol",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 126.42
+      "capability": 126.4
     },
     {
       "id": "gpt-4o",
@@ -141,7 +141,7 @@
       "replacement": "gpt-6-luna",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 127.61,
+      "capability": 127.59,
       "context": 128000,
       "maxOutput": 16384,
       "inputPrice": 2.5,
@@ -178,7 +178,7 @@
       "replacement": "gpt-6-luna",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 136.27,
+      "capability": 136.25,
       "context": 1047576,
       "maxOutput": 32768,
       "inputPrice": 2,
@@ -215,7 +215,7 @@
       "replacement": "gpt-6.2-sol",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 150.69,
+      "capability": 150.7,
       "context": 400000,
       "maxOutput": 128000,
       "inputPrice": 1.25,
@@ -234,7 +234,7 @@
       "status": "active",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 154.38,
+      "capability": 154.4,
       "context": 400000,
       "maxOutput": 128000,
       "inputPrice": 1.75,
@@ -253,7 +253,7 @@
       "status": "active",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 157.73,
+      "capability": 157.78,
       "context": 1050000,
       "maxOutput": 128000,
       "inputPrice": 2.5,
@@ -273,7 +273,7 @@
       "status": "active",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 160.18,
+      "capability": 160.29,
       "context": 1050000,
       "maxOutput": 128000,
       "inputPrice": 5,
@@ -296,7 +296,7 @@
       "replacement": "o3",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 133.42
+      "capability": 133.39
     },
     {
       "id": "o1-mini",
@@ -324,7 +324,7 @@
       "replacement": "gpt-5.6-sol",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 141.01
+      "capability": 141.04
     },
     {
       "id": "o3-mini",
@@ -338,7 +338,7 @@
       "replacement": "gpt-5.6-sol",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 140.35
+      "capability": 140.39
     },
     {
       "id": "o3",
@@ -352,7 +352,7 @@
       "replacement": "gpt-6.2-sol",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 146.88
+      "capability": 146.92
     },
     {
       "id": "o4-mini",
@@ -366,7 +366,7 @@
       "replacement": "gpt-5.6-terra",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 145.02
+      "capability": 145.04
     },
     {
       "id": "o3-pro",
@@ -380,7 +380,7 @@
       "replacement": "gpt-6.2-sol",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 147.31
+      "capability": 147.3
     },
     {
       "id": "gpt-4o-mini",
@@ -394,7 +394,7 @@
       "replacement": "gpt-6-luna",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 123.49,
+      "capability": 123.37,
       "context": 128000,
       "maxOutput": 16384,
       "inputPrice": 0.15,
@@ -417,7 +417,7 @@
       "replacement": "gpt-6-luna",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 134.58,
+      "capability": 134.55,
       "context": 1047576,
       "maxOutput": 32768,
       "inputPrice": 0.4,
@@ -440,7 +440,7 @@
       "replacement": "gpt-6.1-terra",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 145.85
+      "capability": 145.83
     },
     {
       "id": "gpt-5.4-mini",
@@ -473,7 +473,7 @@
       "replacement": "gpt-5.6-luna",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 127.05
+      "capability": 126.97
     },
     {
       "id": "gpt-5-nano",
@@ -487,7 +487,7 @@
       "replacement": "gpt-6-luna",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 138.81
+      "capability": 138.83
     },
     {
       "id": "gpt-5.4-nano",
@@ -501,7 +501,7 @@
       "replacement": "gpt-6-luna",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 146.59,
+      "capability": 146.56,
       "context": 400000,
       "maxOutput": 128000,
       "inputPrice": 0.2,
@@ -520,7 +520,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 139.49,
+      "capability": 139.6,
       "parameters": 116830000000
     },
     {
@@ -532,7 +532,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 134.76,
+      "capability": 134.72,
       "parameters": 20910000000
     },
     {
@@ -608,7 +608,7 @@
       "replacement": "gpt-6.2-sol",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 151.47
+      "capability": 151.46
     },
     {
       "id": "gpt-5.2-pro",
@@ -619,7 +619,7 @@
       "status": "active",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 157.23,
+      "capability": 157.24,
       "context": 400000,
       "maxOutput": 128000,
       "inputPrice": 21,
@@ -638,7 +638,7 @@
       "status": "active",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 160.94,
+      "capability": 161.02,
       "context": 1050000,
       "maxOutput": 128000,
       "inputPrice": 30,
@@ -657,7 +657,7 @@
       "status": "active",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 163.01,
+      "capability": 163.14,
       "context": 1050000,
       "maxOutput": 128000,
       "inputPrice": 30,
@@ -677,7 +677,7 @@
       "status": "active",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 160.56,
+      "capability": 160.61,
       "context": 1050000,
       "maxOutput": 128000,
       "inputPrice": 2,
@@ -697,7 +697,7 @@
       "status": "active",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 167.52,
+      "capability": 167.61,
       "context": 1050000,
       "maxOutput": 128000,
       "inputPrice": 1,
@@ -717,7 +717,7 @@
       "status": "active",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 156.66,
+      "capability": 156.7,
       "context": 1050000,
       "maxOutput": 128000,
       "inputPrice": 0.2,
@@ -737,7 +737,7 @@
       "status": "active",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 156.85,
+      "capability": 156.89,
       "context": 1050000,
       "maxOutput": 128000,
       "inputPrice": 0.1,
@@ -757,7 +757,7 @@
       "status": "active",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 162.92,
+      "capability": 163.09,
       "context": 1050000,
       "maxOutput": 128000,
       "inputPrice": 5,
@@ -777,7 +777,7 @@
       "status": "active",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 163.84,
+      "capability": 163.99,
       "context": 1050000,
       "maxOutput": 128000,
       "inputPrice": 2,
@@ -797,7 +797,7 @@
       "status": "active",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 168.02,
+      "capability": 168.3,
       "context": 1050000,
       "maxOutput": 128000,
       "inputPrice": 2,
@@ -817,7 +817,7 @@
       "status": "active",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 169.38,
+      "capability": 169.64,
       "context": 1050000,
       "maxOutput": 128000,
       "inputPrice": 2,
@@ -837,7 +837,7 @@
       "status": "active",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 169.43,
+      "capability": 169.69,
       "context": 1050000,
       "maxOutput": 128000,
       "inputPrice": 10,
@@ -857,7 +857,7 @@
       "status": "active",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 171.05,
+      "capability": 171.47,
       "context": 1050000,
       "maxOutput": 128000,
       "inputPrice": 8,
@@ -877,7 +877,7 @@
       "status": "active",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 174.77,
+      "capability": 174.5,
       "context": 1050000,
       "maxOutput": 128000,
       "inputPrice": 8,

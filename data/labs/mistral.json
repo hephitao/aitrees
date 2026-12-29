@@ -4,7 +4,7 @@
   "logo": "mistral",
   "lifecycleUrl": "https://docs.mistral.ai/models",
   "officialStatus": true,
-  "syncedAt": "2026-12-29T07:07:42.934Z",
+  "syncedAt": "2026-12-29T19:58:04.679Z",
   "families": [
     {
       "id": "large",
@@ -70,7 +70,7 @@
       "replacement": "mistral-small-2603",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 113.63,
+      "capability": 113.52,
       "parameters": 46700000000
     },
     {
@@ -85,7 +85,7 @@
       "replacement": "mistral-small-2603",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 119.12,
+      "capability": 119.01,
       "parameters": 141000000000
     },
     {
@@ -100,7 +100,7 @@
       "replacement": "ministral-8b-2512",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 114.35,
+      "capability": 114.29,
       "parameters": 12000000000
     },
     {
@@ -115,7 +115,7 @@
       "replacement": "mistral-large-2512",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 120.46
+      "capability": 120.43
     },
     {
       "id": "mistral-large-2407",
@@ -177,7 +177,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 153.91,
+      "capability": 153.69,
       "parameters": 1050000000000,
       "context": 1048576,
       "maxOutput": 262144,
@@ -214,7 +214,7 @@
       "replacement": "mistral-medium-3-5",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 133.07
+      "capability": 133.08
     },
     {
       "id": "mistral-medium-2508",
@@ -241,7 +241,7 @@
       "replacement": "mistral-large-4",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 139.62,
+      "capability": 140.07,
       "parameters": 128000000000,
       "context": 262144,
       "maxOutput": 262144,
@@ -293,7 +293,7 @@
       "replacement": "mistral-small-2603",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 126.38,
+      "capability": 126.31,
       "parameters": 24000000000
     },
     {
@@ -523,7 +523,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 160.12,
+      "capability": 160.05,
       "parameters": 422100000000,
       "context": 1048576,
       "maxOutput": 256000,
@@ -544,7 +544,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 157.41,
+      "capability": 156.97,
       "parameters": 95200000000,
       "context": 1048576,
       "maxOutput": 256000,

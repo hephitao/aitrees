@@ -4,7 +4,7 @@
   "logo": "qwen",
   "lifecycleUrl": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
   "officialStatus": true,
-  "syncedAt": "2026-12-29T07:07:42.934Z",
+  "syncedAt": "2026-12-29T19:58:04.679Z",
   "families": [
     {
       "id": "open",
@@ -73,7 +73,7 @@
       "shutdownDate": "2025-08-13",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 122.72,
+      "capability": 122.66,
       "parameters": 72710000000
     },
     {
@@ -86,7 +86,7 @@
       "shutdownDate": "2026-05-13",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 127.58,
+      "capability": 127.54,
       "parameters": 72700000000
     },
     {
@@ -99,7 +99,7 @@
       "shutdownDate": "2026-10-10",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 138.39,
+      "capability": 138.38,
       "parameters": 235000000000
     },
     {
@@ -112,7 +112,7 @@
       "shutdownDate": "2027-01-19",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 147.6,
+      "capability": 147.61,
       "parameters": 397000000000,
       "context": 262144,
       "maxOutput": 65536,
@@ -174,7 +174,7 @@
       "shutdownDate": "2027-01-19",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 146.83,
+      "capability": 146.85,
       "context": 1000000,
       "maxOutput": 65536,
       "inputPrice": 0.4,
@@ -194,7 +194,7 @@
       "status": "active",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 148.53,
+      "capability": 148.58,
       "context": 1000000,
       "maxOutput": 65536,
       "inputPrice": 0.5,
@@ -214,7 +214,7 @@
       "status": "active",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 147.61,
+      "capability": 147.62,
       "context": 1000000,
       "maxOutput": 131072,
       "inputPrice": 0.276,
@@ -235,7 +235,7 @@
       "shutdownDate": "2026-05-13",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 131.28
+      "capability": 131.27
     },
     {
       "id": "qwen3-max",
@@ -247,7 +247,7 @@
       "shutdownDate": "2026-10-10",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 142.2
+      "capability": 142.19
     },
     {
       "id": "qwen3.7-max",
@@ -258,7 +258,7 @@
       "status": "active",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 154.39,
+      "capability": 154.42,
       "context": 1000000,
       "maxOutput": 131072,
       "inputPrice": 2.5,
@@ -276,7 +276,7 @@
       "status": "active",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 157.38,
+      "capability": 157.45,
       "parameters": 2400000000000,
       "context": 1000000,
       "maxOutput": 131072,
@@ -298,7 +298,7 @@
       "status": "active",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 159.53,
+      "capability": 159.61,
       "context": 1000000,
       "maxOutput": 262144,
       "inputPrice": 1.413,
@@ -320,7 +320,7 @@
       "shutdownDate": "2027-03-01",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 144.05,
+      "capability": 144.07,
       "context": 1000000,
       "maxOutput": 65536,
       "inputPrice": 0.1,
@@ -340,7 +340,7 @@
       "status": "active",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 144.43,
+      "capability": 144.48,
       "context": 1000000,
       "maxOutput": 131072,
       "inputPrice": 0.03,
@@ -414,7 +414,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 136.37,
+      "capability": 136.34,
       "parameters": 32500000000
     },
     {
@@ -427,7 +427,7 @@
       "shutdownDate": "2026-10-10",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 136.69,
+      "capability": 136.66,
       "parameters": 32800000000
     },
     {
@@ -460,7 +460,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 146.62,
+      "capability": 146.67,
       "parameters": 27000000000,
       "context": 262144,
       "maxOutput": 65536,
@@ -481,7 +481,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 150.76,
+      "capability": 150.66,
       "parameters": 27000000000
     },
     {
@@ -493,7 +493,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 150.87,
+      "capability": 150.69,
       "parameters": 35000000000,
       "context": 1000000,
       "maxOutput": 262144,

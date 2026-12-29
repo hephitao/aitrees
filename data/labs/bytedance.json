@@ -4,7 +4,7 @@
   "logo": "bytedance",
   "lifecycleUrl": "https://docs.volcengine.com/docs/ark/model-deprecation-notice?lang=zh",
   "officialStatus": true,
-  "syncedAt": "2026-12-29T07:07:42.934Z",
+  "syncedAt": "2026-12-29T19:58:04.679Z",
   "families": [
     {
       "id": "pro",
@@ -83,7 +83,7 @@
       "replacement": "doubao-seed-2-0-lite-260428",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 145.14
+      "capability": 145.12
     },
     {
       "id": "doubao-seed-2-0-pro-260215",
@@ -97,7 +97,7 @@
       "replacement": "doubao-seed-2-1-lite-260915",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 149.86,
+      "capability": 149.89,
       "context": 262144,
       "maxOutput": 131072,
       "inputPrice": 0.47499,
@@ -150,7 +150,7 @@
       "status": "active",
       "openWeights": false,
       "limitedAccess": false,
-      "capability": 149.18,
+      "capability": 149.24,
       "context": 262144,
       "maxOutput": 131072,
       "inputPrice": 0.08906,

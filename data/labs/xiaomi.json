@@ -4,7 +4,7 @@
   "logo": "xiaomimimo",
   "lifecycleUrl": "https://mimo.mi.com/docs/en-US/updates/deprecate",
   "officialStatus": true,
-  "syncedAt": "2026-12-29T07:07:42.934Z",
+  "syncedAt": "2026-12-29T19:58:04.679Z",
   "families": [
     {
       "id": "pro",
@@ -128,6 +128,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
+      "capability": 158.24,
       "parameters": 1020000000000,
       "context": 1048576,
       "maxOutput": 131072,

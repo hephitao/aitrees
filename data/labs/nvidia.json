@@ -4,7 +4,7 @@
   "logo": "nvidia",
   "lifecycleUrl": "https://models.dev",
   "officialStatus": false,
-  "syncedAt": "2026-12-29T07:07:42.934Z",
+  "syncedAt": "2026-12-29T19:58:04.679Z",
   "families": [
     {
       "id": "ultra",
@@ -99,7 +99,7 @@
       "status": "active",
       "openWeights": true,
       "limitedAccess": false,
-      "capability": 146.83,
+      "capability": 146.85,
       "parameters": 550000000000,
       "context": 1000000,
       "maxOutput": 65536,

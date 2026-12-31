@@ -4,7 +4,7 @@
   "logo": "mistral",
   "lifecycleUrl": "https://docs.mistral.ai/models",
   "officialStatus": true,
-  "syncedAt": "2026-12-30T19:32:10.520Z",
+  "syncedAt": "2026-12-31T06:21:45.103Z",
   "families": [
     {
       "id": "large",
@@ -363,7 +363,7 @@
       "label": "25.08",
       "family": "codestral",
       "released": "2025-07-30",
-      "status": "retiring",
+      "status": "retired",
       "noticeDate": "2026-11-30",
       "shutdownDate": "2026-12-31",
       "openWeights": false,

@@ -4,7 +4,7 @@
   "logo": "microsoft",
   "lifecycleUrl": "https://models.dev",
   "officialStatus": false,
-  "syncedAt": "2027-01-01T06:55:26.069Z",
+  "syncedAt": "2027-01-01T19:52:15.254Z",
   "families": [
     {
       "id": "phi",
@@ -166,7 +166,8 @@
       "outputPrice": 5,
       "inputs": [
         "text",
-        "image"
+        "image",
+        "pdf"
       ]
     },
     {
@@ -184,7 +185,8 @@
       "outputPrice": 0.5,
       "inputs": [
         "text",
-        "image"
+        "image",
+        "pdf"
       ]
     }
   ]

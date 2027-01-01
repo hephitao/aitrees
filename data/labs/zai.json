@@ -4,7 +4,7 @@
   "logo": "zai",
   "lifecycleUrl": "https://docs.z.ai/guides/overview/pricing",
   "officialStatus": true,
-  "syncedAt": "2027-01-01T06:55:26.069Z",
+  "syncedAt": "2027-01-01T19:52:15.254Z",
   "families": [
     {
       "id": "glm",
@@ -192,6 +192,7 @@
       "openWeights": true,
       "limitedAccess": false,
       "capability": 157.48,
+      "parameters": 744000000000,
       "context": 1000000,
       "maxOutput": 131072,
       "inputPrice": 1.4,

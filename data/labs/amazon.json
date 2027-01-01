@@ -4,7 +4,7 @@
   "logo": "aws",
   "lifecycleUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html",
   "officialStatus": true,
-  "syncedAt": "2027-01-01T06:55:26.069Z",
+  "syncedAt": "2027-01-01T19:52:15.254Z",
   "families": [
     {
       "id": "pro",
